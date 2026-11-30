@@ -3,6 +3,7 @@ import { createSearchBar } from "../components/searchBar.js";
 import { createFilter } from "../components/filters.js";
 import { createInfoCard, connectInfoCard } from "../components/infoCard.js";
 import { createAlertResult } from "../components/searchResult.js";
+import { pagination } from "../components/pagination.js";
 
 const cardsContainer = document.querySelector('#cards-container')
 const searchBarContainer = document.querySelector('#searchbar-container')
@@ -58,4 +59,8 @@ alertsContainer.append(
             relatedTransactions: 2
         }
     })
+)
+
+document.querySelector('#search-results').append(
+    pagination(alertsContainer)
 )

@@ -2,6 +2,7 @@ import { createStatsCard } from "../components/statsCard.js";
 import { createInfoCard, connectInfoCard } from "../components/infoCard.js";
 import { createAddAccount } from "../components/addAccount.js";
 import { createAccountResult } from "../components/searchResult.js";
+import { pagination } from "../components/pagination.js";
 
 const cardsContainer = document.querySelector('#cards-container')
 const searchBarContainer = document.querySelector('#searchbar-container')
@@ -42,6 +43,10 @@ accountsContainer.append(
             alerts: 0
         }
     })
+)
+
+document.querySelector('#search-results').append(
+    pagination(accountsContainer)
 )
 
 const addAccountButton = document.querySelector('#add-account-btn')

@@ -2,6 +2,7 @@ import { createStatsCard } from "../components/statsCard.js";
 import { createSearchBar } from "../components/searchBar.js";
 import { createInfoCard, connectInfoCard } from "../components/infoCard.js";
 import { createTransactionResult } from "../components/searchResult.js";
+import { pagination } from "../components/pagination.js";
 
 const cardsContainer = document.querySelector('#cards-container')
 const searchBarContainer = document.querySelector('#searchbar-container')
@@ -46,4 +47,8 @@ transactionsContainer.append(
             time: '07:15 AM'
         }
     })
+)
+
+document.querySelector('#search-results').append(
+    pagination(transactionsContainer)
 )

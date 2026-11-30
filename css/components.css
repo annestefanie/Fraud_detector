@@ -620,6 +620,31 @@ body.info-card-open .statsCard{ flex-shrink: calc(1rem); }
     font-family: 'DM Sans', sans-serif;
     transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
+.pagination{
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.75rem 0 0.25rem;
+}
+.pagination:not(:empty){ display: flex; }
+.pagination-button{
+    min-width: 2rem;
+    height: 2rem;
+    border: 1px solid #9e77eb;
+    border-radius: 0.5rem;
+    background: #faf8fd;
+    color: #441f88;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+}
+.pagination-button:hover,
+.pagination-button:focus-visible,
+.pagination-button.active{
+    background: #9e77eb;
+    color: rgb(13, 2, 19);
+    outline: none;
+}
 .search-result-button:hover,
 .search-result-button:focus-visible{
     background: #f0eafa;
