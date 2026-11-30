@@ -26,18 +26,24 @@ loginContainer.addEventListener("click", (event) => {
 
 loginContainer.append(createLoginCard("Sign Up"))
 
-analyseTransactionBtn.addEventListener("click", () => {
-    addTransactionContainer.append(createAddTransaction())
-    addTransactionContainer.classList.toggle("active")
-})
+function openAddTransaction() {
+    if (!addTransactionContainer.querySelector("#add-transaction")) {
+        addTransactionContainer.append(createAddTransaction());
+    }
 
-addTransactionBtn.addEventListener("click", () => {
-    addTransactionContainer.append(createAddTransaction())
-    addTransactionContainer.classList.toggle("active")
-})
+    addTransactionContainer.classList.add("active");
+}
+
+if (analyseTransactionBtn) {
+    analyseTransactionBtn.addEventListener("click", openAddTransaction);
+}
+
+if (addTransactionBtn) {
+    addTransactionBtn.addEventListener("click", openAddTransaction);
+}
 
 addTransactionContainer.addEventListener("click", (event) => {
-    if (event.target === addTransactionContainer) {
+    if (!event.target.closest("#add-transaction")) {
         addTransactionContainer.classList.remove("active");
     }
 });

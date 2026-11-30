@@ -198,8 +198,13 @@
     inset: 0;
     width: 100%;
     height: 100dvh;
+    box-sizing: border-box;
+
+    padding: 5rem 1rem 1rem;
+    overflow-y: auto;
+    z-index: 1100;
+
     background-color: rgba(158, 119, 235, 0.3);
-    z-index: 1;
     backdrop-filter: blur(2px);
     
     display: flex;
@@ -218,15 +223,20 @@
     pointer-events: auto;
 }
 #add-transaction{
+    box-sizing: border-box;
+    width:  min(30rem, 100%);
+    max-height: calc(100dvh - 6rem);
+    
     position: relative;
     z-index: 2;
     background-color:  rgb(13, 2, 19);
-    width: 30vw;
-    
-    border-radius: 2rem;
     color: white;
-    overflow: hidden;
+    
+    overflow-y: auto;
+    overflow-x: hidden;
     padding: 2rem;
+
+    border-radius: 2rem;
 
     display: flex;
     flex-direction: column;
