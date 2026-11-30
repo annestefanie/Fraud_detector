@@ -762,6 +762,20 @@ body.info-card-open .statsCard{ flex-shrink: calc(1rem); }
     outline: none;
     box-shadow: 0 0 5px #6118e9;
 }
+#add-account select{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 0.7rem;
+    border: 1px solid #441f88;
+    background-color: white;
+    font-family: 'Google Sans Code', monospace;
+}
+#add-account select:focus{
+    border-color: #9e77eb;
+    outline: none;
+    box-shadow: 0 0 5px #6118e9;
+}
 #save-account-btn{
     color: black;
     border: 1px solid rgb(210, 164, 236);
