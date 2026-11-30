@@ -2,9 +2,42 @@ body{
     display: flex;
     align-items: center;
     flex-direction: column;
-    
+    transition: align-items 0.3s ease;
 }
 main{
-    width: 80vw;
+    margin-inline: auto;
+    transition: width 0.3s ease, margin 0.3s ease;
 
+}
+#page-container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+}
+
+body.info-card-open{
+    align-items: flex-start;
+}
+
+body.info-card-open main{
+    --info-card-width: min(25vw, 28rem);
+    width: calc(80vw - var(--info-card-width) - 2rem);
+    /* Centers the page inside the area left by the fixed information panel. */
+    margin-left: calc(15vw + 1rem);
+    margin-right: auto;
+}
+
+@media (max-width: 800px){
+    body,
+    body.info-card-open{
+        align-items: center;
+    }
+
+    body.info-card-open main{
+        width: 92vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
 }
