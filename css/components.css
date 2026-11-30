@@ -200,21 +200,21 @@
     height: 100dvh;
     box-sizing: border-box;
 
-    padding: 5rem 1rem 1rem;
-    overflow-y: auto;
+    padding: 4rem 1rem 1rem;
     z-index: 1100;
-
+    
     background-color: rgba(158, 119, 235, 0.3);
     backdrop-filter: blur(2px);
     
     display: flex;
+    overflow:hidden;
     align-items: center;
     justify-content: center;
-
+    
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
+    
     transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 #add-transaction-container.active{
@@ -241,6 +241,20 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
+
+    scrollbar-width: thin;
+    scrollbar-color: #6118e9 transparent;
+}
+#add-transaction::-webkit-scrollbar {
+    width: 6px;
+}
+#add-transaction::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+#add-transaction::-webkit-scrollbar-track {
+    background: transparent;
 }
 #title-container h3{
     font-family: 'Readex Pro', sans-serif;
@@ -304,6 +318,7 @@
 }
 #add-transaction th{
     width: 50%;
+    text-align: start;
 }
 #radio-container{
     display: flex;
@@ -359,4 +374,83 @@
 #search-results h3{
     font-family: 'DM Sans', sans-serif;
     font-weight: 600;
+}
+
+/* ADD ACCOUNT MODAL */
+#add-account-container{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 4rem 1rem 1rem;
+    z-index: 1100;
+    background-color: rgba(158, 119, 235, 0.3);
+    backdrop-filter: blur(2px);
+    display: flex;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+#add-account-container.active{
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+#add-account{
+    box-sizing: border-box;
+    width: min(30rem, 100%);
+    max-height: calc(100dvh - 6rem);
+    position: relative;
+    z-index: 2;
+    background-color: rgb(13, 2, 19);
+    color: white;
+    overflow-y: auto;
+    padding: 2rem;
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+#account-title-container h3{
+    font-family: 'Readex Pro', sans-serif;
+}
+#add-account form{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+}
+#add-account label{
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    padding-top: 2rem;
+    padding-bottom: 0.3rem;
+}
+#add-account input{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 0.7rem;
+    border: 1px solid #441f88;
+    background-color: white;
+    font-family: 'Google Sans Code', monospace;
+}
+#add-account input:focus{
+    border-color: #9e77eb;
+    outline: none;
+    box-shadow: 0 0 5px #6118e9;
+}
+#save-account-btn{
+    color: black;
+    border: 1px solid rgb(210, 164, 236);
+    background-color: #9e77eb;
+}
+#cancel-account-btn{
+    color: white;
+    border: 1px solid #9e77eb;
+    background-color: #6118e9;
 }
