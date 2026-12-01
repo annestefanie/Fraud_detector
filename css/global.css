@@ -90,11 +90,157 @@ a, button {
     justify-content: center;
     margin-top: 6rem;
 }
-#how-to-use-container div{
-    height: 100vh;
+#how-to-use-container .how-to-use-content{
     width: 90vw;
+    min-height: 42rem;
+    padding: 4rem clamp(1.5rem, 5vw, 5rem);
     background-color: #441f88;
     border-radius: 5rem;
+    box-sizing: border-box;
+    color: white;
+}
+.how-to-use-heading{
+    max-width: 42rem;
+    margin: 0 auto 3rem;
+    text-align: center;
+}
+.section-eyebrow{
+    margin: 0 0 0.75rem;
+    color: #d8c8f7;
+    font-family: 'Google Sans Code', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.how-to-use-heading h2{
+    margin: 0;
+    font-family: 'Readex Pro', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+.how-to-use-heading > p:last-child{
+    margin: 1rem auto 0;
+    max-width: 34rem;
+    color: #e9e1f8;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+.how-to-use-steps{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+.how-to-use-step{
+    position: relative;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid rgba(216, 200, 247, 0.28);
+    border-radius: 1.5rem;
+    background: rgba(13, 2, 19, 0.2);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.how-to-use-step:hover{
+    background: rgba(13, 2, 19, 0.35);
+    transform: translateY(-0.35rem);
+}
+.step-illustration{
+    position: relative;
+    height: 8rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #9e77eb;
+    color: #1c0b36;
+}
+.step-illustration > i{
+    font-size: 3.2rem;
+}
+.illustration-line{
+    position: absolute;
+    width: 4.5rem;
+    height: 0.45rem;
+    bottom: 1.25rem;
+    border-radius: 1rem;
+    background: #e9e1f8;
+}
+.illustration-line.short{
+    width: 2.8rem;
+    bottom: 0.55rem;
+    left: calc(50% - 1.4rem);
+}
+.illustration-plus{
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #6118e9;
+    color: white;
+    font-size: 1.8rem;
+    line-height: 1.8rem;
+    text-align: center;
+}
+.illustration-analyse{
+    background: #d8c8f7;
+}
+.illustration-analyse > i{
+    transform: translateY(0.25rem);
+}
+.illustration-dot{
+    position: absolute;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #6118e9;
+}
+.dot-one{ left: 35%; top: 3.6rem; }
+.dot-two{ right: 30%; top: 2.5rem; }
+.illustration-result{
+    background: #bba2ed;
+}
+.step-number{
+    margin-bottom: 0.5rem;
+    color: #d8c8f7;
+    font-family: 'Google Sans Code', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.how-to-use-step h3{
+    margin: 0 0 0.65rem;
+    font-family: 'Readex Pro', sans-serif;
+    font-size: 1.1rem;
+}
+.how-to-use-step p{
+    margin: 0;
+    color: #e9e1f8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+@media (max-width: 900px){
+    #how-to-use-container .how-to-use-content{
+        min-height: auto;
+    }
+    .how-to-use-steps{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 560px){
+    #how-to-use-container{
+        margin-top: 4rem;
+    }
+    #how-to-use-container .how-to-use-content{
+        width: 92vw;
+        padding: 3rem 1rem;
+        border-radius: 2.5rem;
+    }
+    .how-to-use-steps{
+        grid-template-columns: 1fr;
+    }
 }
 /* HOW TO USE - END*/
 
