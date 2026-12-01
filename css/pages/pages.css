@@ -4,6 +4,28 @@ body{
     flex-direction: column;
     transition: align-items 0.3s ease;
 }
+html.light-theme #page-header {
+    color: var(--color-night);
+}
+html.light-theme #page-header p,
+html.light-theme #search-results h3 {
+    color: var(--color-plum);
+}
+html.light-theme #search-results {
+    color: var(--color-night);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-plum);
+    box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-night) 12%, transparent);
+}
+html.light-theme #toolbar-container,
+html.light-theme #cards-container {
+    color: var(--color-night);
+}
+html.light-theme #searchbar-container,
+html.light-theme .filters,
+html.light-theme #cards-container .statsCard {
+    border-color: var(--color-plum);
+}
 main{
     margin-inline: auto;
     transition: width 0.3s ease, margin 0.3s ease;
@@ -85,4 +107,28 @@ main, #page-container { width: min(100% - 2rem, 90rem); }
 
 @media (max-width: 480px) {
     main { width: 92vw; }
+}
+
+/* Compact statistics cards on smaller screens. */
+@media (max-width: 800px) {
+    #cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        align-items: stretch;
+        gap: 0.65rem;
+    }
+    #cards-container .statsCard {
+        width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
+        padding: 0.7rem;
+    }
+    #cards-container h4 {
+        margin-top: 0.35rem;
+        font-size: clamp(1.8rem, 7vw, 2.25rem);
+    }
+    #card-label {
+        gap: 0.4rem;
+        font-size: 0.85rem;
+    }
 }

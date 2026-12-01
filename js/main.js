@@ -6,6 +6,35 @@ const headerContainer = document.querySelector("#header-container");
 
 headerContainer.append(createHeader());
 
+const darkmodeButton = document.querySelector("#darkmode-btn");
+const themeIcon = darkmodeButton?.querySelector("i");
+const savedTheme = localStorage.getItem("fraud-detector-theme") || "dark";
+
+function applyTheme(theme, animate = false) {
+    const isLight = theme === "light";
+    document.documentElement.classList.toggle("light-theme", isLight);
+    darkmodeButton?.setAttribute("aria-pressed", String(isLight));
+    darkmodeButton?.setAttribute("aria-label", isLight ? "Activate dark mode" : "Activate light mode");
+
+    if (themeIcon) {
+        themeIcon.classList.toggle("bi-sun", !isLight);
+        themeIcon.classList.toggle("bi-moon", isLight);
+        if (animate) {
+            themeIcon.classList.remove("is-rotating");
+            void themeIcon.offsetWidth;
+            themeIcon.classList.add("is-rotating");
+        }
+    }
+}
+
+applyTheme(savedTheme);
+
+darkmodeButton?.addEventListener("click", () => {
+    const nextTheme = document.documentElement.classList.contains("light-theme") ? "dark" : "light";
+    localStorage.setItem("fraud-detector-theme", nextTheme);
+    applyTheme(nextTheme, true);
+});
+
 const menuToggle = document.querySelector("#menu-toggle");
 const navigation = document.querySelector("#main-navigation");
 const mainContent = document.querySelector("main");

@@ -19,7 +19,7 @@ export function createLoginCard(type){
         case 'Sign Up':
             loginCard.innerHTML = `
                     <div>
-                        <button class="modal-close" type="button" aria-label="Close login dialog">&times;</button>
+                        <button class="modal-close" type="button" aria-label="Close login dialog"></button>
                         <h2 id="login-title">Welcome</h2>
                         <p>Please ${type} to continue</p>
                     </div>
@@ -39,7 +39,7 @@ export function createLoginCard(type){
         case 'Sign In':
             loginCard.innerHTML = `
                     <div>
-                        <button class="modal-close" type="button" aria-label="Close login dialog">&times;</button>
+                        <button class="modal-close" type="button" aria-label="Close login dialog"></button>
                         <h2 id="login-title">Welcome back</h2>
                         <p>Please ${type} to continue</p>
                     </div>

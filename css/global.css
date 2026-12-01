@@ -5,8 +5,18 @@
     padding: 0;
     box-sizing: border-box;
 }
+:root {
+    --color-night: #0d0213;
+    --color-plum: #441f88;
+    --color-violet: #6118e9;
+    --color-lavender: #9e77eb;
+    --color-lilac: #d8c8f7;
+    --color-surface: #faf8fd;
+    --color-gold: #f4d35e;
+    --color-page-background: color-mix(in srgb, var(--color-lilac) 28%, var(--color-surface));
+}
 :focus-visible {
-    outline: 3px solid #f4d35e;
+    outline: 3px solid var(--color-gold);
     outline-offset: 3px;
 }
 .visually-hidden {
@@ -21,7 +31,7 @@
     border: 0;
 }
 body{
-    background-color: rgb(13, 2, 19);
+    background-color: var(--color-night);
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -42,7 +52,7 @@ a, button {
     justify-content: center;
     gap: 20px;
     
-    color: white;
+    color: var(--color-surface);
 }
 #hero h1{
     max-width: 45%;
@@ -52,7 +62,7 @@ a, button {
 }
 #hero p{
     font-family: 'DM Sans', sans-serif;
-    font-weight: 200;
+    font-weight: 400;
     text-align: center;
     max-width: 25%;
     font-size: 1rem;
@@ -60,8 +70,8 @@ a, button {
 #hero button{
     padding: 0.7rem 5rem;
     border-radius: 10rem;
-    border: 1px solid rgb(210, 164, 236);
-    background-color: #9e77eb;
+    border: 1px solid var(--color-lilac);
+    background-color: var(--color-lavender);
     
     font-family: 'DM Sans', sans-serif;
     font-weight: 600;
@@ -75,7 +85,7 @@ a, button {
     text-transform: uppercase;
     text-decoration: none;
     font-size: 0.9rem;
-    color: #6118e9;
+    color: var(--color-violet);
     
     position: relative;
 }
@@ -86,7 +96,7 @@ a, button {
     height: 1px;
     bottom: -4px;
     left: 0;
-    background-color: #6118e9;
+    background-color: var(--color-violet);
     
     transform: scaleX(0);
     transform-origin: left;
@@ -109,10 +119,10 @@ a, button {
     width: 90vw;
     min-height: 42rem;
     padding: 4rem clamp(1.5rem, 5vw, 5rem);
-    background-color: #441f88;
+    background-color: var(--color-plum);
     border-radius: 5rem;
     box-sizing: border-box;
-    color: white;
+    color: var(--color-surface);
 }
 .how-to-use-heading{
     max-width: 42rem;
@@ -121,7 +131,7 @@ a, button {
 }
 .section-eyebrow{
     margin: 0 0 0.75rem;
-    color: #d8c8f7;
+    color: var(--color-lilac);
     font-family: 'Google Sans Code', monospace;
     font-size: 0.75rem;
     font-weight: 600;
@@ -136,7 +146,7 @@ a, button {
 .how-to-use-heading > p:last-child{
     margin: 1rem auto 0;
     max-width: 34rem;
-    color: #e9e1f8;
+    color: var(--color-lilac);
     font-family: 'DM Sans', sans-serif;
     line-height: 1.6;
 }
@@ -149,13 +159,13 @@ a, button {
     position: relative;
     min-width: 0;
     padding: 1.25rem;
-    border: 1px solid rgba(216, 200, 247, 0.28);
+    border: 1px solid color-mix(in srgb, var(--color-lilac) 28%, transparent);
     border-radius: 1.5rem;
-    background: rgba(13, 2, 19, 0.2);
+    background: color-mix(in srgb, var(--color-night) 20%, transparent);
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 .how-to-use-step:hover{
-    background: rgba(13, 2, 19, 0.35);
+    background: color-mix(in srgb, var(--color-night) 35%, transparent);
     transform: translateY(-0.35rem);
 }
 .step-illustration{
@@ -167,8 +177,8 @@ a, button {
     justify-content: center;
     overflow: hidden;
     border-radius: 1rem;
-    background: #9e77eb;
-    color: #1c0b36;
+    background: var(--color-lavender);
+    color: var(--color-night);
 }
 .step-illustration > i{
     font-size: 3.2rem;
@@ -179,7 +189,7 @@ a, button {
     height: 0.45rem;
     bottom: 1.25rem;
     border-radius: 1rem;
-    background: #e9e1f8;
+    background: var(--color-lilac);
 }
 .illustration-line.short{
     width: 2.8rem;
@@ -193,14 +203,14 @@ a, button {
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: #6118e9;
-    color: white;
+    background: var(--color-violet);
+    color: var(--color-surface);
     font-size: 1.8rem;
     line-height: 1.8rem;
     text-align: center;
 }
 .illustration-analyse{
-    background: #d8c8f7;
+    background: var(--color-lilac);
 }
 .illustration-analyse > i{
     transform: translateY(0.25rem);
@@ -210,16 +220,16 @@ a, button {
     width: 0.65rem;
     height: 0.65rem;
     border-radius: 50%;
-    background: #6118e9;
+    background: var(--color-violet);
 }
 .dot-one{ left: 35%; top: 3.6rem; }
 .dot-two{ right: 30%; top: 2.5rem; }
 .illustration-result{
-    background: #bba2ed;
+    background: var(--color-lavender);
 }
 .step-number{
     margin-bottom: 0.5rem;
-    color: #d8c8f7;
+    color: var(--color-lilac);
     font-family: 'Google Sans Code', monospace;
     font-size: 0.75rem;
     font-weight: 600;
@@ -231,7 +241,7 @@ a, button {
 }
 .how-to-use-step p{
     margin: 0;
-    color: #e9e1f8;
+    color: var(--color-lilac);
     font-family: 'DM Sans', sans-serif;
     font-size: 0.9rem;
     line-height: 1.55;
@@ -280,15 +290,15 @@ a, button {
 .info-card,
 .info-card h2,
 .info-card h3,
-.info-card strong { color: #ffffff; }
+.info-card strong { color: var(--color-surface); }
 .info-card .info-item-heading,
-.info-card .info-detail-row { color: #ffffff; }
+.info-card .info-detail-row { color: var(--color-surface); }
 .info-card .info-item-heading p,
 .info-card .info-detail-row span,
-.info-card .info-eyebrow { color: #eadfff; }
-.info-card .info-highlight { background: #d8c8f7; color: #190a2a; }
+.info-card .info-eyebrow { color: var(--color-lilac); }
+.info-card .info-highlight { background: var(--color-lilac); color: var(--color-night); }
 .info-card .info-highlight strong,
-.info-card .info-highlight span { color: #190a2a; }
+.info-card .info-highlight span { color: var(--color-night); }
 /* HOW TO USE - END*/
 
 /* LOGIN */
@@ -297,7 +307,7 @@ a, button {
     inset: 0;
     width: 100%;
     height: 100dvh;
-    background-color: rgba(158, 119, 235, 0.3);
+    background-color: color-mix(in srgb, var(--color-lavender) 30%, transparent);
     z-index: 1100;
     backdrop-filter: blur(2px);
     
@@ -319,11 +329,11 @@ a, button {
 #login-card{
     position: relative;
     z-index: 2;
-    background-color:  rgb(13, 2, 19);
+    background-color:  var(--color-night);
     width: 30vw;
     
     border-radius: 2rem;
-    color: white;
+    color: var(--color-surface);
     overflow: hidden;
     padding: 2rem;
 
@@ -334,20 +344,23 @@ a, button {
 }
 #login-card > div:first-child { position: relative; width: 100%; }
 .modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
-    top: -0.5rem;
-    right: -0.5rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid #9e77eb;
+    border: 1px solid var(--color-lavender);
     border-radius: 50%;
     background: transparent;
-    color: white;
-    font-size: 1.5rem;
-    line-height: 1;
+    color: var(--color-surface);
+    font-size: 0;
     display: grid;
     place-items: center;
-    padding: 0;
+}
+.modal-close::before {
+    content: "×";
+    font-size: 1.5rem;
+    line-height: 1;
+    transform: translateY(-0.04em);
 }
 #login-card div:first-child{
     display: flex;
@@ -372,34 +385,34 @@ a, button {
     padding: 10px;
     height: 3rem;
     border-radius: 0.7rem;
-    border: 1px solid #441f88;
-    background-color: #9e77eb;
+    border: 1px solid var(--color-plum);
+    background-color: var(--color-lavender);
 
     font-family: 'Google Sans Code', monospace;
 }
 #login-card input::placeholder{
-    color: rgb(13, 2, 19);
+    color: var(--color-night);
     font-family: 'Google Sans Code', monospace;
     font-weight: 600;
 }
-#login-card label { color: #e9e1f8; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; }
+#login-card label { color: var(--color-lilac); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; }
 #login-card input:focus {
-  border-color: #9e77eb;
+  border-color: var(--color-lavender);
   outline: none; 
-  box-shadow: 0 0 5px #6118e9;
+  box-shadow: 0 0 5px var(--color-violet);
 }
 #login-card button{
     padding: 1rem;
     border-radius: 3rem;
-    border: 1px solid #6118e9;
-    background-color: #441f88;
+    border: 1px solid var(--color-violet);
+    background-color: var(--color-plum);
     font-family: 'Readex Pro', sans-serif;
     font-size: 1rem;
-    color: white;
+    color: var(--color-surface);
 }
 #switch-container a{
     font-family: 'Google Sans Code', monospace;
-    color: #9e77eb;
+    color: var(--color-lavender);
     font-size: 0.9rem;
 }
 #switch-container{
@@ -428,11 +441,11 @@ a, button {
 footer{
     margin-top: 10rem;
     min-height: 10rem;
-    background-color: #9e77eb;
+    background-color: var(--color-lavender);
 }
 
 /* Responsive foundation */
-html { overflow-x: hidden; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
 body { overflow-x: hidden; }
 main { width: min(100% - 2rem, 90rem); }
 
@@ -455,3 +468,46 @@ main { width: min(100% - 2rem, 90rem); }
     #how-to-use-container .how-to-use-content { width: 100%; }
     footer { margin-top: 5rem; }
 }
+
+/* LIGHT THEME */
+html.light-theme body {
+    background-color: var(--color-page-background);
+    color: var(--color-night);
+}
+html.light-theme #hero {
+    color: var(--color-night);
+}
+html.light-theme #header-container {
+    background-color: color-mix(in srgb, var(--color-page-background) 78%, transparent);
+    border-bottom: none;
+    backdrop-filter: blur(6px);
+}
+html.light-theme #header-container a,
+html.light-theme #darkmode-btn,
+html.light-theme #darkmode-btn i {
+    color: var(--color-night);
+}
+html.light-theme #hero button {
+    border-color: var(--color-plum);
+    box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, var(--color-plum) 22%, transparent);
+}
+html.light-theme #login-card,
+html.light-theme #add-transaction,
+html.light-theme #add-account {
+    background-color: var(--color-surface);
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+}
+html.light-theme #login-card label,
+html.light-theme #add-transaction label,
+html.light-theme #add-account label,
+html.light-theme #login-card p,
+html.light-theme #add-transaction form p,
+html.light-theme .form-info {
+    color: var(--color-plum);
+}
+html.light-theme #login-card .modal-close {
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+/* LIGHT THEME - END */
