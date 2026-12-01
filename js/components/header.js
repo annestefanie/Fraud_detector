@@ -5,6 +5,7 @@ export function createHeader() {
 
 
   header.innerHTML = `
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <a id="fraud-detector" href="${pagePrefix}index.html">
       Fraud Detector
     </a>
@@ -16,17 +17,17 @@ export function createHeader() {
     <nav id="main-navigation" aria-label="Main navigation">
       <div id="underline"></div>
       <ul>
-        <li><a id="alerts-link" href="${pagePrefix}pages/alerts.html">Alerts</a></li>
-        <li><a id="transactions-link" href="${pagePrefix}pages/transactions.html">Transactions</a></li>
         <li><a id="accounts-link" href="${pagePrefix}pages/accounts.html">Accounts</a></li>
+        <li><a id="transactions-link" href="${pagePrefix}pages/transactions.html">Transactions</a></li>
+        <li><a id="alerts-link" href="${pagePrefix}pages/alerts.html">Alerts</a></li>
       </ul>
     </nav>
 
     <div id="login-btn-container">
-      <button id="darkmode-btn">
+      <button id="darkmode-btn" type="button" aria-label="Toggle dark mode">
         <i class="bi bi-sun"></i>
       </button>
-      <button id="login-btn">Login</button>
+      <button id="login-btn" type="button">Login</button>
     </div>
   `;
 

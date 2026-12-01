@@ -67,3 +67,22 @@ main, #page-container { width: min(100% - 2rem, 90rem); }
     .search-result-button { padding: 0.75rem; }
     .result-content span, .result-content small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* Preserve the original compact proportions of the internal pages. */
+@media (min-width: 801px) {
+    main { width: auto; }
+    #page-container { width: 100%; }
+    #search-results { width: 61vw; }
+}
+
+@media (max-width: 800px) {
+    main { width: 92vw; }
+    #page-container { width: 100%; }
+    #cards-container { display: flex; flex-direction: column; }
+    #cards-container .statsCard { width: 100%; }
+    #search-results { height: 60vh; min-height: 0; }
+}
+
+@media (max-width: 480px) {
+    main { width: 92vw; }
+}

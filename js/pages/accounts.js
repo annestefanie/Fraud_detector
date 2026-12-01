@@ -58,6 +58,7 @@ function openAddAccount() {
     }
 
     addAccountContainer.classList.add('active')
+    addAccountContainer.setAttribute('aria-hidden', 'false')
 }
 
 addAccountButton.addEventListener('click', openAddAccount)
@@ -65,6 +66,7 @@ addAccountButton.addEventListener('click', openAddAccount)
 addAccountContainer.addEventListener('click', (event) => {
     if (event.target === addAccountContainer || event.target.closest('#cancel-account-btn')) {
         addAccountContainer.classList.remove('active')
+        addAccountContainer.setAttribute('aria-hidden', 'true')
     }
 })
 

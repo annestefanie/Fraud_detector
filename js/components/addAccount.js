@@ -1,10 +1,13 @@
 export function createAddAccount(){
     const addAccount = document.createElement('div')
     addAccount.id = "add-account"
+    addAccount.setAttribute('role', 'dialog')
+    addAccount.setAttribute('aria-modal', 'true')
+    addAccount.setAttribute('aria-labelledby', 'account-title')
 
     addAccount.innerHTML = `
         <div id="account-title-container">
-            <h3>New Account</h3>
+            <h3 id="account-title">New Account</h3>
             <p class="form-info">Enter the account details below</p>
         </div>
 

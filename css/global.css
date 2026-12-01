@@ -5,6 +5,21 @@
     padding: 0;
     box-sizing: border-box;
 }
+:focus-visible {
+    outline: 3px solid #f4d35e;
+    outline-offset: 3px;
+}
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
 body{
     background-color: rgb(13, 2, 19);
     display: flex;
@@ -242,6 +257,38 @@ a, button {
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 480px) {
+    #login-container { padding: 0.75rem; }
+    #login-card {
+        width: min(100%, 22rem) !important;
+        max-height: calc(100dvh - 1.5rem);
+        overflow-y: auto;
+        padding: 1.25rem;
+        gap: 1.25rem;
+        border-radius: 1.25rem;
+    }
+    #login-card form { gap: 0.5rem; }
+    #login-card input { height: 2.75rem; }
+}
+
+/* Keep the login dialog readable on narrow and zoomed viewports. */
+#login-card {
+    width: min(30rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+}
+.info-card,
+.info-card h2,
+.info-card h3,
+.info-card strong { color: #ffffff; }
+.info-card .info-item-heading,
+.info-card .info-detail-row { color: #ffffff; }
+.info-card .info-item-heading p,
+.info-card .info-detail-row span,
+.info-card .info-eyebrow { color: #eadfff; }
+.info-card .info-highlight { background: #d8c8f7; color: #190a2a; }
+.info-card .info-highlight strong,
+.info-card .info-highlight span { color: #190a2a; }
 /* HOW TO USE - END*/
 
 /* LOGIN */
@@ -285,6 +332,23 @@ a, button {
     align-items: center;
     gap: 3rem;
 }
+#login-card > div:first-child { position: relative; width: 100%; }
+.modal-close {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid #9e77eb;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+}
 #login-card div:first-child{
     display: flex;
     flex-direction: column;
@@ -318,6 +382,7 @@ a, button {
     font-family: 'Google Sans Code', monospace;
     font-weight: 600;
 }
+#login-card label { color: #e9e1f8; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; }
 #login-card input:focus {
   border-color: #9e77eb;
   outline: none; 

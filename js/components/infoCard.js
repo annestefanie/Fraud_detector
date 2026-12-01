@@ -69,12 +69,14 @@ export function createInfoCard(type) {
     const infoCard = document.createElement('aside')
 
     infoCard.className = 'info-card'
+    infoCard.setAttribute('role', 'dialog')
+    infoCard.setAttribute('aria-labelledby', 'info-card-title')
     infoCard.setAttribute('aria-hidden', 'true')
     infoCard.innerHTML = `
         <div class="info-card-header">
             <div>
                 <span class="info-eyebrow">Details</span>
-                <h2>${type} Information</h2>
+                <h2 id="info-card-title">${type} Information</h2>
             </div>
             <button class="info-card-close" type="button" aria-label="Close information panel">
                 <i class="bi bi-x-lg"></i>

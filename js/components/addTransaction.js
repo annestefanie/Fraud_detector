@@ -1,11 +1,14 @@
 export function createAddTransaction(){
     const addTransaction = document.createElement('div')
     addTransaction.id = "add-transaction"
+    addTransaction.setAttribute('role', 'dialog')
+    addTransaction.setAttribute('aria-modal', 'true')
+    addTransaction.setAttribute('aria-labelledby', 'transaction-title')
 
 
     addTransaction.innerHTML = `
         <div id="title-container">
-            <h3>New Transaction</h3>
+            <h3 id="transaction-title">New Transaction</h3>
             <p class="form-info">Enter the transaction details below</p>
         </div>
         
@@ -17,15 +20,12 @@ export function createAddTransaction(){
                 <option value="" selected disabled>Select an account</option>
             </select>
 
-            <label>Transaction Type</label>
-            <div id="radio-container" >
-                <input id="inputCreditType" name="transactionType" value="credit" type="radio" required>
-                <p>Credit</p >
-                <input id="inputDebitType" name="transactionType" value="debit" type="radio">
-                <p>Debit</p >
-                <input id="inputTransferType" name="transactionType" value="transfer" type="radio">
-                <p>Transfer</p >
-            </div>
+            <fieldset id="radio-container">
+                <legend>Transaction Type</legend>
+                <label for="inputCreditType"><input id="inputCreditType" name="transactionType" value="credit" type="radio" required> Credit</label>
+                <label for="inputDebitType"><input id="inputDebitType" name="transactionType" value="debit" type="radio"> Debit</label>
+                <label for="inputTransferType"><input id="inputTransferType" name="transactionType" value="transfer" type="radio"> Transfer</label>
+            </fieldset>
 
             <table > 
                 <tr>
@@ -80,8 +80,8 @@ export function createAddTransaction(){
             </select>
 
             <div class="cancel-save-btns">
-                <button id="cancel-btn">Cancel</button>
-                <button id="save-btn">Save New Transaction</button>
+                <button id="cancel-btn" type="button">Cancel</button>
+                <button id="save-btn" type="submit">Save New Transaction</button>
             </div>
             
         </form>

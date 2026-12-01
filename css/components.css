@@ -28,6 +28,19 @@
     color: white;
     text-decoration: none;
 }
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.5rem;
+    background: #f4d35e;
+    color: #190a2a !important;
+    transform: translateY(-180%);
+    transition: transform 0.2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
 #fraud-detector{
     font-family: "Readex Pro", sans-serif;
     font-weight: 600;
@@ -625,13 +638,28 @@ body.info-card-open .statsCard{ flex-shrink: calc(1rem); }
 }
 #radio-container{
     display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    border: 0;
+    padding: 0;
 }
-#radio-container p{
-    padding-right: 1.2rem;
-    padding-left: 0.3rem;
+#radio-container legend{
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    padding-top: 2rem;
+    padding-bottom: 0.3rem;
+}
+#radio-container label{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0;
     font-family: 'Google Sans Code', monospace;
     font-weight: 200;
-    
+}
+@media (max-width: 480px){
+    #radio-container { flex-wrap: wrap; }
+    #radio-container legend { flex-basis: 100%; }
 }
 .form-info{
     font-family: 'DM Sans', sans-serif;
