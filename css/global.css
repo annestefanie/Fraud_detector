@@ -359,16 +359,34 @@ a, button {
 /* VISIBILITY TOGGLE  - END */
 
 
-/* ACESSIBILITY */
-#acessibility {
-    background-color: #441f88;
-    position: fixed;
-    top: 50%
-    ri
-}
 /* FOOTER */
 footer{
     margin-top: 10rem;
-    height: 10rem;
+    min-height: 10rem;
     background-color: #9e77eb;
+}
+
+/* Responsive foundation */
+html { overflow-x: hidden; }
+body { overflow-x: hidden; }
+main { width: min(100% - 2rem, 90rem); }
+
+#hero { padding: clamp(7rem, 12vw, 10rem) 1rem 0; }
+#hero h1 { max-width: min(45rem, 100%); font-size: clamp(2rem, 5vw, 3.5rem); }
+#hero p { max-width: min(34rem, 100%); line-height: 1.5; }
+#hero button { max-width: 100%; justify-content: center; padding-inline: clamp(1.5rem, 8vw, 5rem); }
+
+@media (max-width: 900px) {
+    main { width: min(100% - 2rem, 48rem); }
+    #hero { padding-top: 7rem; }
+}
+
+@media (max-width: 560px) {
+    main { width: min(100% - 1.5rem, 34rem); }
+    #hero { gap: 1rem; }
+    #hero h1 { font-size: clamp(1.8rem, 9vw, 2.5rem); }
+    #hero p { font-size: 0.95rem; }
+    #hero button { width: 100%; }
+    #how-to-use-container .how-to-use-content { width: 100%; }
+    footer { margin-top: 5rem; }
 }

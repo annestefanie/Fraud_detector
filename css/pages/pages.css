@@ -41,3 +41,29 @@ body.info-card-open main{
         margin-right: auto;
     }
 }
+
+/* Keep internal pages fluid at every breakpoint. */
+main, #page-container { width: min(100% - 2rem, 90rem); }
+#page-header { padding-top: 6rem; }
+#cards-container .statsCard { min-width: 0; }
+#search-results { width: 100%; }
+
+@media (min-width: 801px) {
+    #cards-container .statsCard { flex: 1 1 0; }
+    #toolbar-container { flex-wrap: wrap; }
+}
+
+@media (max-width: 800px) {
+    main, #page-container { width: min(100% - 2rem, 48rem); }
+    #page-header { padding-top: 6rem; }
+    #cards-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #cards-container .statsCard { width: 100%; }
+}
+
+@media (max-width: 480px) {
+    main, #page-container { width: min(100% - 1.5rem, 34rem); }
+    #cards-container { grid-template-columns: 1fr; }
+    #search-results { padding: 0.75rem; }
+    .search-result-button { padding: 0.75rem; }
+    .result-content span, .result-content small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

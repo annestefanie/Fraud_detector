@@ -54,6 +54,7 @@
     color: white;
     font-size: 1rem;
 }
+#menu-toggle { display: none; }
 /* HEADER END */
 
 /* CARDS CONTAINER */
@@ -380,6 +381,74 @@ body.info-card-open .statsCard{ flex-shrink: calc(1rem); }
         width: min(86vw, 28rem);
         z-index: 1200;
     }
+}
+
+/* Shared responsive components */
+@media (max-width: 800px) {
+    #header-container header {
+        min-height: 3.5rem;
+        padding: 0.65rem max(1rem, 4vw);
+        gap: 0.75rem;
+    }
+    #fraud-detector { white-space: nowrap; }
+    #menu-toggle {
+        display: inline-grid;
+        place-items: center;
+        margin-left: auto;
+        width: 2.4rem;
+        height: 2.4rem;
+        border: 1px solid #9e77eb;
+        border-radius: 0.6rem;
+        background: transparent;
+        color: white;
+        font-size: 1.25rem;
+    }
+    #main-navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 0.75rem 1rem 1rem;
+        background: rgba(13, 2, 19, 0.98);
+        border-top: 1px solid rgba(158, 119, 235, 0.35);
+    }
+    #main-navigation.is-open { display: block; }
+    #header-container ul { flex-direction: column; gap: 0; }
+    #header-container li a {
+        display: block;
+        padding: 0.8rem 0.5rem;
+    }
+    #login-btn-container { margin-left: 0; }
+    #cards-container { flex-wrap: wrap; }
+    #cards-container .statsCard { flex: 1 1 12rem; }
+    #toolbar-container { flex-wrap: wrap; }
+    #searchbar-container { flex: 1 1 15rem; }
+    #filters-container { flex-wrap: wrap; }
+    .filters { flex: 1 1 8rem; }
+    #page-header > div { width: 100%; justify-content: space-between; gap: 1rem; }
+    #page-header h1 { min-width: 0; }
+    #page-header button { flex: 0 0 auto; }
+    #search-results { height: auto; min-height: 20rem; }
+    .accounts-container, .transaction-container, .alerts-container { max-height: none; }
+}
+
+@media (max-width: 480px) {
+    #header-container header { flex-wrap: wrap; }
+    #login-btn-container { gap: 0.35rem; }
+    #login-btn { padding-inline: 0.8rem; }
+    #page-header > div { align-items: flex-start; flex-direction: column; }
+    #page-header button { width: 100%; }
+    #toolbar-container { align-items: stretch; }
+    #searchbar-container { flex-basis: 100%; }
+    #filters-container.mobile-filters-open { grid-template-columns: 1fr; }
+    .search-result-button { align-items: flex-start; }
+    .result-status, .risk-badge, .transaction-amount { font-size: 0.68rem; }
+    .info-card { inset: 3.5rem 0 0 auto; width: min(92vw, 28rem); height: calc(100dvh - 3.5rem); border-radius: 1.5rem 0 0 1.5rem; }
+    #login-card, #add-transaction, #add-account { width: 100%; padding: 1.25rem; border-radius: 1.25rem; }
+    #login-card { gap: 1.5rem; }
+    .cancel-save-btns { flex-direction: column-reverse; }
+    .cancel-save-btns button { width: 100%; min-height: 2.75rem; }
 }
 .info-card h2{
     font-size: 1rem;
