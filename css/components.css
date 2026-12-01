@@ -165,6 +165,21 @@
     visibility: visible;
     pointer-events: auto;
 }
+#login-card form a{
+    align-items: end;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    color: #9e77eb;
+    font-family: 'Google Sans Code', monospace;
+    font-size: 0.8rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+#login-card form a:hover,
+#login-card form a:focus-visible{
+    color: white;
+}
 .info-card-header{
     display: flex;
     align-items: flex-start;
