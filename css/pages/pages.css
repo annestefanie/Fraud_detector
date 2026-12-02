@@ -4,6 +4,56 @@ body{
     flex-direction: column;
     transition: align-items 0.3s ease;
 }
+
+/* ACCESSIBILITY PAGE */
+.accessibility-page #page-header {
+    width: 100%;
+    max-width: 52rem;
+}
+.accessibility-panel {
+    width: 100%;
+    max-width: 52rem;
+    margin-bottom: 4rem;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid color-mix(in srgb, var(--color-lilac) 35%, transparent);
+    border-radius: 1.75rem;
+    background: color-mix(in srgb, var(--color-plum) 72%, var(--color-night));
+    color: var(--color-surface);
+}
+.accessibility-panel-heading { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 2rem; }
+.accessibility-icon { display: grid; place-items: center; flex: 0 0 3rem; width: 3rem; height: 3rem; border-radius: 1rem; background: var(--color-lavender); color: var(--color-night); font-size: 1.5rem; }
+.accessibility-panel h2 { margin: 0; font-family: 'Readex Pro', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); }
+.accessibility-panel-heading p:last-child, .accessibility-option p, .accessibility-toggle small { color: var(--color-lilac); font-family: 'DM Sans', sans-serif; line-height: 1.5; }
+.accessibility-panel-heading p:last-child { margin-top: 0.35rem; }
+.accessibility-options { display: grid; gap: 0.75rem; }
+.accessibility-option, .accessibility-toggle { margin: 0; padding: 1rem; border: 1px solid color-mix(in srgb, var(--color-lilac) 28%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--color-night) 25%, transparent); }
+.accessibility-option legend, .accessibility-option strong, .accessibility-toggle strong { font-family: 'Readex Pro', sans-serif; font-weight: 600; }
+.accessibility-option p { margin: 0.35rem 0 0.85rem; font-size: 0.9rem; }
+.text-size-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.accessibility-choice, .accessibility-action, .reset-accessibility { padding: 0.6rem 0.9rem; border: 1px solid var(--color-lavender); border-radius: 999px; background: transparent; color: var(--color-surface); font: 600 0.85rem 'DM Sans', sans-serif; }
+.accessibility-choice[aria-pressed="true"] { background: var(--color-lavender); color: var(--color-night); }
+.accessibility-toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; }
+.accessibility-toggle-copy { display: grid; gap: 0.25rem; }
+.accessibility-toggle input { position: absolute; opacity: 0; }
+.toggle-control { position: relative; flex: 0 0 3rem; width: 3rem; height: 1.7rem; border-radius: 999px; background: var(--color-night); border: 1px solid var(--color-lavender); }
+.toggle-control::after { content: ''; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--color-lilac); transition: transform 0.2s ease; }
+.accessibility-toggle input:checked + .toggle-control { background: var(--color-lavender); }
+.accessibility-toggle input:checked + .toggle-control::after { background: var(--color-night); transform: translateX(1.3rem); }
+.accessibility-reading-option { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.accessibility-action { display: inline-flex; align-items: center; gap: 0.45rem; flex: 0 0 auto; background: var(--color-lavender); color: var(--color-night); }
+.accessibility-status { min-height: 1.4rem; margin: 1rem 0; color: var(--color-lilac); font: 0.85rem 'DM Sans', sans-serif; }
+.reset-accessibility { border-color: var(--color-lilac); }
+html.high-contrast { --color-lilac: #ffffff; --color-lavender: #e3d6ff; --color-plum: #351366; --color-page-background: #ffffff; }
+html.high-contrast body { color: #ffffff; }
+html.large-text { font-size: 110%; }
+html.extra-large-text { font-size: 125%; }
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+html.light-theme .accessibility-panel { color: var(--color-night); background: var(--color-surface); border-color: var(--color-plum); }
+html.light-theme .accessibility-option, html.light-theme .accessibility-toggle { background: var(--color-page-background); border-color: var(--color-plum); }
+html.light-theme .accessibility-panel-heading p:last-child, html.light-theme .accessibility-option p, html.light-theme .accessibility-toggle small, html.light-theme .accessibility-status { color: var(--color-plum); }
+html.light-theme .accessibility-choice, html.light-theme .reset-accessibility { color: var(--color-night); }
+@media (max-width: 560px) { .accessibility-panel-heading, .accessibility-reading-option { align-items: stretch; flex-direction: column; } .accessibility-action { justify-content: center; } }
+/* ACCESSIBILITY PAGE - END */
 html.light-theme #page-header {
     color: var(--color-night);
 }

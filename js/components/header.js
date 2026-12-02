@@ -20,6 +20,7 @@ export function createHeader() {
         <li><a id="accounts-link" href="${pagePrefix}pages/accounts.html">Accounts</a></li>
         <li><a id="transactions-link" href="${pagePrefix}pages/transactions.html">Transactions</a></li>
         <li><a id="alerts-link" href="${pagePrefix}pages/alerts.html">Alerts</a></li>
+        <li><a id="accessibility-link" href="${pagePrefix}pages/accessibility.html">Accessibility</a></li>
       </ul>
     </nav>
 

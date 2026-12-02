@@ -511,3 +511,11 @@ html.light-theme #login-card .modal-close {
     border-color: var(--color-plum);
 }
 /* LIGHT THEME - END */
+
+/* ACCESSIBILITY PREFERENCES */
+html.high-contrast { --color-lilac: #ffffff; --color-lavender: #e3d6ff; --color-plum: #351366; --color-page-background: #ffffff; }
+html.high-contrast body { background-color: #000000; color: #ffffff; }
+html.large-text { font-size: 110%; }
+html.extra-large-text { font-size: 125%; }
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+/* ACCESSIBILITY PREFERENCES - END */

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Settings</title>
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pages/pages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+</head>
+<body class="accessibility-page">
+    <section id="header-container"></section>
+    <main id="main-content">
+        <section id="page-header">
+            <h1>Accessibility</h1>
+            <p>Customize your experience to make Fraud Detector easier to use.</p>
+        </section>
+
+        <section class="accessibility-panel" aria-labelledby="accessibility-title">
+            <div class="accessibility-panel-heading">
+                <div class="accessibility-icon" aria-hidden="true"><i class="bi bi-universal-access"></i></div>
+                <div>
+                    <p class="section-eyebrow">Inclusive by design</p>
+                    <h2 id="accessibility-title">Accessibility preferences</h2>
+                    <p>These settings are saved on this device and can be changed at any time.</p>
+                </div>
+            </div>
+
+            <div class="accessibility-options">
+                <fieldset class="accessibility-option">
+                    <legend>Text size</legend>
+                    <p>Adjust the text size across the application.</p>
+                    <div class="text-size-controls" role="group" aria-label="Text size">
+                        <button type="button" class="accessibility-choice" data-text-size="normal" aria-pressed="true">Normal</button>
+                        <button type="button" class="accessibility-choice" data-text-size="large" aria-pressed="false">Large</button>
+                        <button type="button" class="accessibility-choice" data-text-size="extra-large" aria-pressed="false">Extra large</button>
+                    </div>
+                </fieldset>
+
+                <label class="accessibility-toggle">
+                    <span class="accessibility-toggle-copy">
+                        <strong>High contrast</strong>
+                        <small>Increase contrast between text and backgrounds.</small>
+                    </span>
+                    <input type="checkbox" data-accessibility="high-contrast">
+                    <span class="toggle-control" aria-hidden="true"></span>
+                </label>
+
+                <label class="accessibility-toggle">
+                    <span class="accessibility-toggle-copy">
+                        <strong>Reduce motion</strong>
+                        <small>Minimize animations and transitions throughout the app.</small>
+                    </span>
+                    <input type="checkbox" data-accessibility="reduce-motion">
+                    <span class="toggle-control" aria-hidden="true"></span>
+                </label>
+
+                <div class="accessibility-option accessibility-reading-option">
+                    <div>
+                        <strong>Read page content</strong>
+                        <p>Use your browser's built-in speech feature to read this page aloud.</p>
+                    </div>
+                    <button id="read-page-btn" class="accessibility-action" type="button">
+                        <i class="bi bi-volume-up" aria-hidden="true"></i>
+                        <span>Read page</span>
+                    </button>
+                    <button id="stop-reading-btn" class="accessibility-action" type="button" hidden>
+                        <i class="bi bi-stop-fill" aria-hidden="true"></i>
+                        <span>Stop reading</span>
+                    </button>
+                </div>
+            </div>
+
+            <p id="accessibility-status" class="accessibility-status" role="status" aria-live="polite"></p>
+            <button id="reset-accessibility-btn" class="reset-accessibility" type="button">Reset preferences</button>
+        </section>
+        <section id="login-container" class="toggle-element" aria-hidden="true"></section>
+    </main>
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/pages/accessibility.js"></script>
+</body>
+</html>

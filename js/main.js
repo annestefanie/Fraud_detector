@@ -1,10 +1,12 @@
 import { createHeader } from "./components/header.js";
 import { createLoginCard } from "./pages/login.js";
 import { createAddTransaction } from "./components/addTransaction.js";
+import { applyAccessibilityPreferences } from "./components/accessibility.js";
 
 const headerContainer = document.querySelector("#header-container");
 
 headerContainer.append(createHeader());
+applyAccessibilityPreferences();
 
 const darkmodeButton = document.querySelector("#darkmode-btn");
 const themeIcon = darkmodeButton?.querySelector("i");
