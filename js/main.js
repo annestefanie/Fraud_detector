@@ -63,6 +63,15 @@ const addTransactionContainer = document.querySelector("#add-transaction-contain
 const analyseTransactionBtn = document.querySelector("#analyse-transaction-btn")
 const addTransactionBtn = document.querySelector("#add-transaction-btn")
 
+const contactForm = document.querySelector("#contact-form");
+const contactFormStatus = document.querySelector("#contact-form-status");
+
+contactForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    contactFormStatus.textContent = "Message sent successfully! We will get back to you soon.";
+    contactForm.reset();
+});
+
 loginButton.addEventListener("mousedown", (event) => event.preventDefault());
 
 loginButton.addEventListener("click", () => {

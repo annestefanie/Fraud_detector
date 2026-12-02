@@ -268,6 +268,95 @@ a, button {
     }
 }
 
+/* CONTACT */
+#contact-us {
+    width: 100%;
+    margin-top: 6rem;
+    display: flex;
+    justify-content: center;
+}
+.contact-content {
+    width: 90vw;
+    max-width: 70rem;
+    padding: 4rem clamp(1.5rem, 5vw, 5rem);
+    border: 1px solid color-mix(in srgb, var(--color-lilac) 35%, transparent);
+    border-radius: 3rem;
+    background: color-mix(in srgb, var(--color-plum) 72%, var(--color-night));
+    color: var(--color-surface);
+}
+.contact-heading {
+    max-width: 42rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+.contact-heading h2 {
+    font-family: 'Readex Pro', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+.contact-heading > p:last-child {
+    margin: 1rem auto 0;
+    color: var(--color-lilac);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+#contact-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 42rem;
+    margin: 0 auto;
+}
+.contact-form-fields {
+    display: grid;
+    gap: 0.45rem;
+}
+.contact-form-fields label {
+    color: var(--color-lilac);
+    font: 600 0.9rem 'DM Sans', sans-serif;
+}
+.contact-form-fields input,
+.contact-form-fields textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-lavender);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    color: var(--color-night);
+    font: 1rem 'DM Sans', sans-serif;
+}
+.contact-form-fields textarea { resize: vertical; }
+#contact-form > button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    border: 1px solid var(--color-lilac);
+    border-radius: 999px;
+    background: var(--color-lavender);
+    color: var(--color-night);
+    font: 600 1rem 'DM Sans', sans-serif;
+}
+.contact-form-status {
+    min-height: 1.4rem;
+    color: var(--color-lilac);
+    font: 0.9rem 'DM Sans', sans-serif;
+    text-align: center;
+}
+html.light-theme .contact-content {
+    background: var(--color-surface);
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+html.light-theme .contact-form-fields label,
+html.light-theme .contact-heading > p:last-child,
+html.light-theme .contact-form-status { color: var(--color-plum); }
+@media (max-width: 560px) {
+    #contact-us { margin-top: 4rem; }
+    .contact-content { width: 100%; padding: 3rem 1rem; border-radius: 2.5rem; }
+}
+/* CONTACT - END */
+
 @media (max-width: 480px) {
     #login-container { padding: 0.75rem; }
     #login-card {
@@ -512,6 +601,124 @@ html.light-theme #login-card .modal-close {
 }
 /* LIGHT THEME - END */
 
+/* LIGHT THEME PALETTE */
+html.light-theme {
+    --color-night: #17101f;
+    --color-plum: #6b4599;
+    --color-violet: #8059b4;
+    --color-lavender: #c9aff0;
+    --color-lilac: #eadfff;
+    --color-surface: #fffaff;
+    --color-page-background: #eadfff;
+}
+html.light-theme body { background-color: var(--color-page-background); color: var(--color-night); }
+html.light-theme #how-to-use-container .how-to-use-content,
+html.light-theme .contact-content,
+html.light-theme .accessibility-panel,
+html.light-theme #login-card,
+html.light-theme #add-transaction,
+html.light-theme #add-account,
+html.light-theme #search-results,
+html.light-theme #toolbar-container,
+html.light-theme #cards-container .statsCard {
+    background: var(--color-plum);
+    color: var(--color-surface);
+    border-color: var(--color-plum);
+}
+html.light-theme .how-to-use-step,
+html.light-theme .accessibility-option,
+html.light-theme .accessibility-toggle {
+    background: color-mix(in srgb, var(--color-lilac) 72%, var(--color-surface));
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+html.light-theme .how-to-use-heading > p:last-child,
+html.light-theme .how-to-use-step p,
+html.light-theme .contact-heading > p:last-child,
+html.light-theme .contact-form-fields label,
+html.light-theme .contact-form-status,
+html.light-theme .accessibility-panel-heading p:last-child,
+html.light-theme .accessibility-option p,
+html.light-theme .accessibility-toggle small,
+html.light-theme .accessibility-status,
+html.light-theme #search-results h3,
+html.light-theme #page-header p { color: var(--color-lilac); }
+html.light-theme #login-card label,
+html.light-theme #add-transaction label,
+html.light-theme #add-account label,
+html.light-theme .accessibility-option strong,
+html.light-theme .accessibility-toggle strong { color: var(--color-night); }
+html.light-theme #login-card input,
+html.light-theme #add-transaction input,
+html.light-theme #add-transaction select,
+html.light-theme #add-account input,
+html.light-theme #add-account select,
+html.light-theme #inputTransactionID,
+html.light-theme .contact-form-fields input,
+html.light-theme .contact-form-fields textarea {
+    background: var(--color-surface);
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+html.light-theme #hero button,
+html.light-theme #login-card button,
+html.light-theme #save-btn,
+html.light-theme #save-account-btn,
+html.light-theme #contact-form > button,
+html.light-theme .accessibility-action,
+html.light-theme .accessibility-choice[aria-pressed="true"],
+html.light-theme #cancel-btn,
+html.light-theme #cancel-account-btn {
+    background: var(--color-lavender);
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+html.light-theme .search-result-button,
+html.light-theme .pagination-button {
+    background: var(--color-surface);
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+html.light-theme footer { background: var(--color-lilac); border-top: 1px solid var(--color-plum); }
+
+/* Light high contrast: medium surfaces become lighter while preserving contrast. */
+html.light-theme.high-contrast {
+    --color-night: #110a18;
+    --color-plum: #8059ad;
+    --color-violet: #966fc6;
+    --color-lavender: #dfcff9;
+    --color-lilac: #f4edff;
+    --color-surface: #ffffff;
+    --color-page-background: #f4edff;
+}
+html.light-theme.high-contrast body { background-color: var(--color-page-background); color: var(--color-night); }
+html.light-theme.high-contrast #how-to-use-container .how-to-use-content,
+html.light-theme.high-contrast .contact-content,
+html.light-theme.high-contrast .accessibility-panel,
+html.light-theme.high-contrast #login-card,
+html.light-theme.high-contrast #add-transaction,
+html.light-theme.high-contrast #add-account,
+html.light-theme.high-contrast #search-results,
+html.light-theme.high-contrast #toolbar-container,
+html.light-theme.high-contrast #cards-container .statsCard {
+    background: var(--color-plum);
+    color: #ffffff;
+}
+html.light-theme.high-contrast .how-to-use-step,
+html.light-theme.high-contrast .accessibility-option,
+html.light-theme.high-contrast .accessibility-toggle {
+    background: var(--color-surface);
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+
+/* Dark high contrast: deepen only the background and medium surfaces. */
+html.high-contrast:not(.light-theme) {
+    --color-night: #050008;
+    --color-plum: #2b1257;
+}
+html.high-contrast:not(.light-theme) body { background-color: var(--color-night); }
+
 /* ACCESSIBILITY PREFERENCES */
 html.high-contrast { --color-lilac: #ffffff; --color-lavender: #e3d6ff; --color-plum: #351366; --color-page-background: #ffffff; }
 html.high-contrast body { background-color: #000000; color: #ffffff; }
@@ -519,3 +726,199 @@ html.large-text { font-size: 110%; }
 html.extra-large-text { font-size: 125%; }
 html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 /* ACCESSIBILITY PREFERENCES - END */
+
+/* LIGHT HIGH-CONTRAST REFINEMENTS */
+html.light-theme.high-contrast #how-to-use-container .how-to-use-content,
+html.light-theme.high-contrast .contact-content {
+    border: 1px solid var(--color-plum);
+}
+html.light-theme.high-contrast .how-to-use-step {
+    border: 1px solid var(--color-plum);
+    background: #ffffff;
+    color: var(--color-night);
+}
+html.light-theme.high-contrast .how-to-use-step h3,
+html.light-theme.high-contrast .how-to-use-step p,
+html.light-theme.high-contrast .step-number {
+    color: var(--color-night);
+}
+html.light-theme.high-contrast #contact-form > button,
+html.light-theme.high-contrast #login-card button,
+html.light-theme.high-contrast #login-btn {
+    border: 1px solid var(--color-plum);
+}
+html.light-theme.high-contrast #header-container,
+html.light-theme.high-contrast #main-navigation {
+    background: #ffffff;
+}
+html.light-theme.high-contrast #header-container a,
+html.light-theme.high-contrast #darkmode-btn,
+html.light-theme.high-contrast #darkmode-btn i,
+html.light-theme.high-contrast #menu-toggle {
+    color: var(--color-night);
+}
+html.light-theme.high-contrast #menu-toggle {
+    border: 0;
+    background: transparent;
+}
+html.light-theme.high-contrast #main-navigation {
+    border-top: 0;
+}
+html.light-theme.high-contrast #add-transaction,
+html.light-theme.high-contrast #add-account {
+    background: #ffffff;
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+    scrollbar-color: var(--color-plum) #ffffff;
+}
+html.light-theme.high-contrast #add-transaction label,
+html.light-theme.high-contrast #add-account label,
+html.light-theme.high-contrast #add-transaction h3,
+html.light-theme.high-contrast #add-account h3,
+html.light-theme.high-contrast #add-transaction form p,
+html.light-theme.high-contrast #add-account form p,
+html.light-theme.high-contrast .form-info {
+    color: var(--color-night);
+}
+html.light-theme.high-contrast #add-transaction::-webkit-scrollbar,
+html.light-theme.high-contrast #add-account::-webkit-scrollbar { width: 7px; }
+html.light-theme.high-contrast #add-transaction::-webkit-scrollbar-thumb,
+html.light-theme.high-contrast #add-account::-webkit-scrollbar-thumb {
+    background: var(--color-plum);
+    border-radius: 999px;
+}
+html.light-theme.high-contrast #save-btn,
+html.light-theme.high-contrast #cancel-btn,
+html.light-theme.high-contrast #save-account-btn,
+html.light-theme.high-contrast #cancel-account-btn {
+    background: var(--color-lavender);
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+}
+html.light-theme.high-contrast #search-results {
+    background-color: transparent;
+}
+
+/* LIGHT THEME WITHOUT HIGH CONTRAST */
+html.light-theme:not(.high-contrast) body {
+    background: linear-gradient(180deg, #eadfff 0%, #f4eaff 48%, #e3d3fa 100%);
+    color: var(--color-night);
+}
+html.light-theme:not(.high-contrast) #header-container,
+html.light-theme:not(.high-contrast) #main-navigation {
+    background: #ffffff;
+}
+html.light-theme:not(.high-contrast) #header-container a,
+html.light-theme:not(.high-contrast) #darkmode-btn,
+html.light-theme:not(.high-contrast) #darkmode-btn i,
+html.light-theme:not(.high-contrast) #menu-toggle {
+    color: var(--color-night);
+}
+html.light-theme:not(.high-contrast) #menu-toggle {
+    border: 0;
+    background: transparent;
+}
+html.light-theme:not(.high-contrast) #main-navigation { border-top: 0; }
+html.light-theme:not(.high-contrast) #how-to-use-container .how-to-use-content,
+html.light-theme:not(.high-contrast) .contact-content {
+    border: 1px solid var(--color-plum);
+}
+html.light-theme:not(.high-contrast) .how-to-use-step {
+    border: 1px solid var(--color-plum);
+    background: linear-gradient(145deg, #ffffff 0%, #f1e8ff 100%);
+    color: var(--color-night);
+}
+html.light-theme:not(.high-contrast) .how-to-use-step h3,
+html.light-theme:not(.high-contrast) .how-to-use-step p,
+html.light-theme:not(.high-contrast) .step-number {
+    color: var(--color-night);
+}
+html.light-theme:not(.high-contrast) #contact-form > button,
+html.light-theme:not(.high-contrast) #login-card button,
+html.light-theme:not(.high-contrast) #login-btn {
+    border: 1px solid var(--color-plum);
+}
+html.light-theme:not(.high-contrast) #add-transaction,
+html.light-theme:not(.high-contrast) #add-account {
+    background: #ffffff;
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+    scrollbar-color: var(--color-plum) #ffffff;
+}
+html.light-theme:not(.high-contrast) #add-transaction label,
+html.light-theme:not(.high-contrast) #add-account label,
+html.light-theme:not(.high-contrast) #add-transaction h3,
+html.light-theme:not(.high-contrast) #add-account h3,
+html.light-theme:not(.high-contrast) #add-transaction form p,
+html.light-theme:not(.high-contrast) #add-account form p,
+html.light-theme:not(.high-contrast) .form-info {
+    color: var(--color-night);
+}
+html.light-theme:not(.high-contrast) #add-transaction::-webkit-scrollbar,
+html.light-theme:not(.high-contrast) #add-account::-webkit-scrollbar { width: 7px; }
+html.light-theme:not(.high-contrast) #add-transaction::-webkit-scrollbar-thumb,
+html.light-theme:not(.high-contrast) #add-account::-webkit-scrollbar-thumb {
+    background: var(--color-plum);
+    border-radius: 999px;
+}
+html.light-theme:not(.high-contrast) #save-btn,
+html.light-theme:not(.high-contrast) #cancel-btn,
+html.light-theme:not(.high-contrast) #save-account-btn,
+html.light-theme:not(.high-contrast) #cancel-account-btn {
+    background: var(--color-lavender);
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+}
+html.light-theme:not(.high-contrast) #search-results { background-color: transparent; }
+
+/* DARK HIGH-CONTRAST: distinguish statistics and restore search readability. */
+html.high-contrast:not(.light-theme) #cards-container .statsCard {
+    color: #ffffff;
+    border: 1px solid #a98bd8;
+}
+html.high-contrast:not(.light-theme) #cards-container .statsCard:nth-child(1) { background: #261044; }
+html.high-contrast:not(.light-theme) #cards-container .statsCard:nth-child(2) { background: #35175d; }
+html.high-contrast:not(.light-theme) #cards-container .statsCard:nth-child(3) { background: #462176; }
+html.high-contrast:not(.light-theme) #cards-container .statsCard:nth-child(4) { background: #582b8f; }
+html.high-contrast:not(.light-theme) #cards-container .statsCard h4,
+html.high-contrast:not(.light-theme) #cards-container .statsCard strong,
+html.high-contrast:not(.light-theme) #cards-container .statsCard span,
+html.high-contrast:not(.light-theme) #cards-container .statsCard p,
+html.high-contrast:not(.light-theme) #cards-container .statsCard i {
+    color: #ffffff;
+}
+html.high-contrast:not(.light-theme) #search-results {
+    background: #120a1d;
+    color: #ffffff;
+    border: 1px solid #a98bd8;
+}
+html.high-contrast:not(.light-theme) #search-results h3 {
+    color: #ffffff;
+}
+html.high-contrast:not(.light-theme) .search-result-button {
+    background: #241136;
+    color: #ffffff;
+    border-color: #a98bd8;
+}
+html.high-contrast:not(.light-theme) .search-result-button:hover,
+html.high-contrast:not(.light-theme) .search-result-button:focus-visible {
+    background: #35175d;
+    border-color: #dfcff9;
+}
+html.high-contrast:not(.light-theme) .result-content strong,
+html.high-contrast:not(.light-theme) .result-content span,
+html.high-contrast:not(.light-theme) .result-content small {
+    color: #ffffff;
+}
+html.high-contrast:not(.light-theme) .result-content span,
+html.high-contrast:not(.light-theme) .result-content small {
+    color: #e3d6ff;
+}
+html.high-contrast:not(.light-theme) .result-icon,
+html.high-contrast:not(.light-theme) .transaction-icon {
+    background: #dfcff9;
+    color: #241136;
+}
+html.high-contrast:not(.light-theme) .result-arrow {
+    color: #dfcff9;
+}
