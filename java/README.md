@@ -88,7 +88,7 @@ git clone https://github.com/annestefanie/OOP_CLASS_EXERCISES/
 **2. Navigate to the project directory**
 
 ```bash
-cd "EX04 - Inconsistency Management"
+cd java
 ```
 
 **3. Open the project in your IDE**
