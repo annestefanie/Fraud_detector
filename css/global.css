@@ -33,6 +33,7 @@
 body{
     background-color: var(--color-night);
     display: flex;
+    align-items:center;
     flex-direction: column;
     width: 100%;
     min-height: 100dvh;
