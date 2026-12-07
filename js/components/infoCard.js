@@ -1,3 +1,5 @@
+import { updateAlertStatus } from "../services/storage.js";
+
 function detailRow(label, value) {
     return `
         <div class="info-detail-row">
@@ -43,6 +45,7 @@ function createDetails(type, data) {
                 ${detailRow('Account', data.account)}
                 ${detailRow('Category', data.category)}
                 ${detailRow('Channel', data.channel)}
+                ${detailRow('Beneficiary', data.beneficiary)}
                 ${detailRow('Status', data.status)}
                 ${detailRow('Transaction ID', data.transactionId)}
             </div>
@@ -61,6 +64,12 @@ function createDetails(type, data) {
             ${detailRow('Status', data.status)}
             ${detailRow('Detected at', data.detectedAt)}
             ${detailRow('Related transactions', data.relatedTransactions)}
+            ${detailRow('Transaction ID', data.transactionId)}
+        </div>
+        <div class="info-alert-actions" role="group" aria-label="Alert status actions">
+            <button type="button" class="info-action-btn" data-alert-status="Under review">Under review</button>
+            <button type="button" class="info-action-btn" data-alert-status="Resolved">Resolve</button>
+            <button type="button" class="info-action-btn" data-alert-status="Dismissed">Dismiss</button>
         </div>
     `
 }
@@ -86,8 +95,10 @@ export function createInfoCard(type) {
     `
 
     const closeButton = infoCard.querySelector('.info-card-close')
+    let activeAlertData = null
 
     infoCard.open = (data) => {
+        activeAlertData = data.type === 'alert' ? data : null
         const icon = data.type === 'account' ? 'bi-wallet2' : data.type === 'transaction' ? 'bi-arrow-left-right' : 'bi-exclamation-triangle'
         const title = data.type === 'account' ? `${data.bank} ${data.accountNumber}` : data.type === 'transaction' ? data.description : data.title
         const subtitle = data.type === 'account' ? data.holder : data.type === 'transaction' ? `${data.date} • ${data.account}` : `${data.risk} Risk • ${data.date}`
@@ -109,6 +120,16 @@ export function createInfoCard(type) {
         infoCard.setAttribute('aria-hidden', 'true')
         document.body.classList.remove('info-card-open')
     }
+
+    infoCard.addEventListener('click', (event) => {
+        const statusBtn = event.target.closest('[data-alert-status]')
+        if (!statusBtn || !activeAlertData) return
+        const nextStatus = statusBtn.dataset.alertStatus
+        const targetId = activeAlertData.id || `${activeAlertData.transactionId}::${activeAlertData.title}`
+        updateAlertStatus(targetId, nextStatus)
+        activeAlertData = { ...activeAlertData, status: nextStatus }
+        infoCard.open(activeAlertData)
+    })
 
     closeButton.addEventListener('click', infoCard.close)
 

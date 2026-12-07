@@ -1,1 +1,19 @@
-{}
+{
+  "name": "fraud-detector",
+  "version": "1.0.0",
+  "description": "Sistema web de gerenciamento de contas, transações financeiras e detecção heurística de inconsistências e alertas de fraude (Projeto Integrador - CEUB 2026/2).",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py' -v"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/beatrizamc/Fraud_detector.git"
+  },
+  "authors": [
+    "Anne Stefanie Fernandes da Cruz",
+    "Beatriz Amaral Carneiro"
+  ],
+  "license": "MIT"
+}

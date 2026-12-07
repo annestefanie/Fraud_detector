@@ -2,6 +2,7 @@ import { createHeader } from "./components/header.js";
 import { createLoginCard } from "./pages/login.js";
 import { createAddTransaction } from "./components/addTransaction.js";
 import { applyAccessibilityPreferences } from "./components/accessibility.js";
+import { addTransaction, getAccounts } from "./services/storage.js";
 
 const headerContainer = document.querySelector("#header-container");
 
@@ -95,13 +96,73 @@ document.addEventListener("keydown", (event) => {
 
 loginContainer.append(createLoginCard("Sign Up"))
 
+function populateAccountOptions() {
+    const select = addTransactionContainer?.querySelector("#selectAccountType");
+    if (!select) return;
+    const accounts = getAccounts();
+    select.innerHTML = `<option value="" selected disabled>Select an account</option>`;
+    accounts.forEach((acc) => {
+        const option = document.createElement("option");
+        option.value = acc.bank;
+        option.textContent = `${acc.bank} (${acc.accountNumber})`;
+        select.append(option);
+    });
+}
+
+function closeAddTransaction() {
+    if (!addTransactionContainer) return;
+    addTransactionContainer.classList.remove("active");
+    addTransactionContainer.setAttribute("aria-hidden", "true");
+    lastFocusedElement?.focus();
+}
+
 function openAddTransaction() {
     if (!addTransactionContainer) return;
+    lastFocusedElement = document.activeElement;
 
     if (!addTransactionContainer.querySelector("#add-transaction")) {
         addTransactionContainer.append(createAddTransaction());
+        const form = addTransactionContainer.querySelector("form");
+        const dateInput = addTransactionContainer.querySelector("#inputDate");
+        if (dateInput && !dateInput.value) {
+            dateInput.value = new Date().toISOString().slice(0, 10);
+        }
+
+        form?.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const account = form.querySelector("#selectAccountType")?.value;
+            const type = form.querySelector("input[name='transactionType']:checked")?.value || "debit";
+            const amount = form.querySelector("#inputAmount")?.value;
+            const date = form.querySelector("#inputDate")?.value;
+            const description = form.querySelector("#inputDescription")?.value;
+            const categorySelect = form.querySelector("#selectCategory");
+            const category = categorySelect?.options[categorySelect.selectedIndex]?.text || "Other";
+            const beneficiary = form.querySelector("#inputBeneficiary")?.value;
+            const channel = form.querySelector("#inputChannel")?.value;
+
+            const { generatedAlerts } = addTransaction({
+                account,
+                type,
+                amount,
+                date,
+                description,
+                category,
+                beneficiary,
+                channel
+            });
+
+            form.reset();
+            if (dateInput) dateInput.value = new Date().toISOString().slice(0, 10);
+            closeAddTransaction();
+
+            if (generatedAlerts.length > 0) {
+                const titles = generatedAlerts.map((a) => `${a.title} (${a.risk})`).join(", ");
+                console.info(`[Fraud Detector] ${generatedAlerts.length} alert(s) triggered: ${titles}`);
+            }
+        });
     }
 
+    populateAccountOptions();
     addTransactionContainer.classList.add("active");
     addTransactionContainer.setAttribute("aria-hidden", "false");
 }
@@ -116,10 +177,8 @@ if (addTransactionBtn && addTransactionContainer) {
 
 if (addTransactionContainer) {
     addTransactionContainer.addEventListener("click", (event) => {
-        if (!event.target.closest("#add-transaction")) {
-            addTransactionContainer.classList.remove("active");
-            addTransactionContainer.setAttribute("aria-hidden", "true");
+        if (!event.target.closest("#add-transaction") || event.target.closest("#cancel-btn")) {
+            closeAddTransaction();
         }
     });
 }
-
