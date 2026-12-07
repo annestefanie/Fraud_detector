@@ -1,0 +1,70 @@
+@startuml FraudDetectorUML
+title Fraud Detector - Diagramas UML (Classes e Sequência)
+
+package "Camada de Apresentação" {
+  class HeaderComponent
+  class InfoCardComponent
+  class FiltersComponent
+  class PaginationComponent
+}
+
+package "Camada de Serviços e Domínio" {
+  class StorageService {
+    +getAccounts()
+    +getTransactions()
+    +getAlerts()
+    +addAccount(data)
+    +addTransaction(data)
+    +updateAlertStatus(id, status)
+  }
+
+  class FraudEngine {
+    +HIGH_AMOUNT_THRESHOLD : 5000
+    +MEDIUM_AMOUNT_THRESHOLD : 2500
+    +BURST_COUNT_THRESHOLD : 3
+    +SPENDING_DEVIATION_FACTOR : 2.5
+    +evaluateTransactionFraud(tx, existing)
+    +calculateAccountStats(accounts, alerts)
+    +calculateTransactionStats(txs, accounts)
+    +calculateAlertStats(alerts)
+    +filterTransactions(txs, query)
+    +filterAlerts(alerts, criteria)
+  }
+}
+
+package "Entidades de Domínio" {
+  class ContaBancaria {
+    +id : String
+    +bank : String
+    +accountNumber : String
+    +holder : String
+    +numericBalance : Number
+    +status : String
+  }
+
+  class Transacao {
+    +id : String
+    +description : String
+    +numericAmount : Number
+    +type : String
+    +rawDate : String
+    +account : String
+    +category : String
+  }
+
+  class AlertaFraude {
+    +id : String
+    +title : String
+    +risk : String
+    +account : String
+    +rule : String
+    +status : String
+  }
+}
+
+StorageService ..> FraudEngine : delega análise
+ContaBancaria "1" --> "0..*" Transacao
+Transacao "1" --> "0..*" AlertaFraude
+InfoCardComponent ..> StorageService : atualiza status
+FiltersComponent ..> FraudEngine : aplica filtros
+@enduml

@@ -1,132 +1,83 @@
 # Fraud Detector
 
-## 1. Sobre o projeto
-
-O Fraud Detector é um projeto desenvolvido com o objetivo de simular um sistema de gerenciamento de inconsistências bancárias. A aplicação permite visualizar transações financeiras fictícias, identificar possíveis atividades suspeitas e acompanhar alertas gerados a partir de determinadas condições.
-
-O sistema considera situações como transações duplicadas, valores acima de determinados limites e várias operações realizadas em um curto intervalo de tempo.
-
-O projeto foi desenvolvido como protótipo acadêmico, sem integração com instituições financeiras ou sistemas bancários reais.
-
-## 2. Objetivos
-
-- Desenvolver uma interface para gerenciamento de transações financeiras.
-- Identificar possíveis inconsistências em operações.
-- Organizar alertas de acordo com seus níveis de prioridade.
-- Facilitar a visualização e o acompanhamento das informações.
-- Aplicar conhecimentos de HTML, CSS e JavaScript na construção de uma aplicação web.
-
-## 3. Tecnologias utilizadas
-
-- **HTML5:** responsável pela estrutura e organização das páginas.
-- **CSS3:** utilizado na estilização, identidade visual e responsividade.
-- **JavaScript:** responsável pelas funcionalidades, manipulação do DOM, eventos e criação dinâmica de componentes.
-- **Bootstrap Icons:** biblioteca utilizada para a implementação de ícones.
-
-## 4. Estrutura do projeto
-
-O Fraud Detector é dividido em quatro páginas principais:
-
-### 4.1. Home
-
-A página inicial apresenta o sistema e suas principais funcionalidades. Possui uma seção principal (Hero), com uma chamada para ação, um carrossel explicativo e um rodapé com links relacionados ao projeto.
-
-### 4.2. Transactions
-
-A página de transações permite visualizar as operações financeiras cadastradas no sistema. Conta com recursos de pesquisa, filtros e paginação para facilitar a localização das informações.
-
-Também é possível visualizar detalhes de uma transação por meio de um modal lateral.
-
-### 4.3. Alerts
-
-A página de alertas apresenta as possíveis inconsistências identificadas pelo sistema. Os alertas são classificados de acordo com seus níveis de prioridade e situações, permitindo acompanhar os registros e consultar seus detalhes.
-
-### 4.4. Accounts
-
-A página de contas permite visualizar as contas bancárias fictícias cadastradas no sistema, além de consultar informações específicas de cada uma delas.
-
-## 5. Componentes e funcionalidades
-
-### 5.1. Header
-
-O cabeçalho é um componente compartilhado entre as páginas. Possui links de navegação, acesso à página inicial, botão de alteração de tema e opção de Login.
-
-### 5.2. Login
-
-A aplicação possui um modal de Login, acessado pelo cabeçalho. Ele apresenta os campos necessários para a interação com a interface de autenticação do protótipo.
-
-### 5.3. Modais de informações
-
-Os modais permitem consultar informações detalhadas de transações, alertas e contas sem precisar sair da página atual.
-
-### 5.4. Modo claro e escuro
-
-O sistema oferece duas opções de tema, permitindo alternar entre o modo claro e o modo escuro para melhorar a experiência visual.
-
-### 5.5. Pesquisa e filtros
-
-As páginas de Transactions e Alerts possuem recursos de pesquisa e filtros que auxiliam na localização e organização dos registros.
-
-### 5.6. Paginação
-
-A paginação permite dividir a apresentação dos registros em diferentes páginas, facilitando a navegação quando há muitos dados.
-
-## 6. Identidade visual
-
-A identidade visual do Fraud Detector utiliza principalmente tons de roxo, lilás, branco e preto.
-
-A escolha das cores busca transmitir tecnologia, inovação e confiança, mantendo uma interface organizada e coerente com a proposta de um sistema financeiro.
-
-Também foram considerados critérios de acessibilidade relacionados ao contraste entre textos e fundos.
-
-## 7. Responsividade
-
-A interface foi desenvolvida considerando diferentes tamanhos de tela, buscando adaptar a disposição dos elementos para proporcionar uma experiência adequada tanto em computadores quanto em dispositivos menores.
-
-Os componentes, como navegação e modais, possuem adaptações para melhorar a utilização em telas menores.
-
-## 8. Processo de desenvolvimento
-
-O desenvolvimento do projeto foi dividido em etapas:
-
-1. **Planejamento:** definição da proposta, dos objetivos e das funcionalidades principais.
-2. **Estruturação:** criação das páginas HTML e organização dos elementos da interface.
-3. **Identidade visual:** definição da paleta de cores, tipografia e estilos utilizados.
-4. **Estilização:** desenvolvimento dos arquivos CSS e adaptação da interface para diferentes tamanhos de tela.
-5. **Componentes:** criação de componentes reutilizáveis com JavaScript, como o cabeçalho e os modais.
-6. **Funcionalidades:** implementação de eventos, pesquisa, filtros, paginação e alteração de tema.
-7. **Organização dos dados:** criação e organização dos registros fictícios utilizados pelo sistema.
-8. **Testes:** verificação das funcionalidades e correção de problemas encontrados durante o desenvolvimento.
-9. **Finalização:** ajustes visuais, revisão da interface e documentação do projeto.
-
-## 9. Como executar o projeto
-
-Para executar o Fraud Detector localmente, é necessário ter o Git e o Visual Studio Code instalados.
-
-1. Clone o repositório:
-
-```bash
-git clone https://github.com/annestefanie/Fraud_detector.git
-```
-
-2. Acesse a pasta do projeto:
-
-```bash
-cd Fraud_detector
-```
-
-3. Abra a pasta no Visual Studio Code.
-
-4. Execute o arquivo `index.html` utilizando a extensão Live Server.
-
-Após essas etapas, o projeto estará disponível no navegador.
-
-## 10. Acesso ao projeto
-
-- **GitHub:** https://github.com/annestefanie/Fraud_detector
-
-- **GitHub Pages:** https://annestefanie.github.io/Fraud_detector/index.html
+> **Projeto Integrador – Ciclo 2 (Engenharia de Software · CEUB · Turma B · 2026/2)**  
+> **Professor:** Uender Amaral · **Opção B:** Projeto Pessoal  
+> **Integrantes:** Anne Stefanie Fernandes da Cruz e Beatriz Amaral Carneiro
 
 ---
 
-Desenvolvido como projeto acadêmico para praticar conceitos de desenvolvimento web utilizando HTML, CSS e JavaScript.
+## 1. Sobre o projeto
+
+O **Fraud Detector** é uma aplicação web desenvolvida para simular um sistema de **gerenciamento de contas bancárias, monitoramento de transações financeiras e detecção heurística de inconsistências e alertas de fraude**.
+
+Ao cadastrar contas e registrar transações, o motor de domínio (`js/services/fraudEngine.js`) avalia automaticamente quatro regras heurísticas:
+1. **Valor acima do limite (`Amount above limit`):** alertas `High` (`>= R$ 5.000,00`) e `Medium` (`>= R$ 2.500,00`) em débitos/transferências.
+2. **Transação duplicada (`Duplicate transaction`):** operações repetidas na mesma conta, data, descrição e valor.
+3. **Múltiplas operações em curto intervalo (`High frequency burst`):** 3 ou mais operações na mesma conta na mesma data.
+4. **Desvio de padrão de gastos (`Spending pattern deviation`):** débito igual ou superior a `2,5x` a média histórica da conta.
+
+O projeto foi desenvolvido como protótipo acadêmico, sem integração com instituições financeiras reais e com mascaramento de contas (`•••• XXXX`).
+
+---
+
+## 2. Tecnologias e Arquitetura
+
+- **HTML5 & CSS3:** Estrutura semântica, responsividade mobile e temas *Dark/Light Mode* + *High Contrast*.
+- **JavaScript (ES6+ Modules):** Arquitetura modular separada em:
+  - `js/pages/` e `js/components/` (Camada de Apresentação)
+  - `js/services/fraudEngine.js` (Camada de Domínio pura, desacoplada do DOM)
+  - `js/services/storage.js` (Persistência em `localStorage` com evento reativo `fraud-detector:data-updated`)
+- **Acessibilidade (WCAG 2.1 AA):** `pages/accessibility.html` com ajuste de tamanho de fonte, alto contraste, redução de movimento e leitura em voz alta (*Web Speech API*).
+- **Qualidade & CI:** `tests/` (`unittest`/`pytest` + `node --test`) e pipeline em `.github/workflows/ci.yml`.
+
+---
+
+## 3. Como Executar Localmente (Ambiente Reproduzível)
+
+### Pré-requisitos
+- Navegador moderno + **VS Code (Live Server)** **ou** **Python 3** (nativo no macOS/Linux).
+
+### Passo a passo
+```bash
+git clone https://github.com/beatrizamc/Fraud_detector.git
+cd Fraud_detector
+
+# Opção 1: Servidor HTTP com Python 3 (sem instalar dependências)
+python3 -m http.server 8000
+# Acesse no navegador: http://localhost:8000/index.html
+```
+*(Ou abra a pasta no VS Code e clique em **Go Live** no arquivo `index.html` com a extensão Live Server.)*
+
+---
+
+## 4. Como Rodar os Testes Automatizados e Gerar o Kit XLSX
+
+```bash
+# Suíte estrutural, acessibilidade, contratos, BPMN e XLSX (zero dependências externas)
+python3 -m unittest discover -s tests -p "test_*.py" -v
+
+# Com pytest e relatório de cobertura (como no GitHub Actions)
+pytest --cov=tools --cov-report=term-missing tests/ -v
+
+# Testes unitários diretos do motor de fraude JS (Node.js 20+)
+node --test --experimental-test-coverage tests/fraudEngine.test.mjs
+
+# Regenerar planilha do Kit de Artefatos (XLSX)
+python3 tools/generate_kit_xlsx.py
+```
+
+---
+
+## 5. Documentação Completa do Projeto Integrador (`docs/`)
+
+| Critério / Entrega | Artefato Principal | Caminho |
+| :--- | :--- | :--- |
+| **Jornada Evidenciada (U1–U7)** | Linha do tempo e ligação entre etapas | [jornada-u1-u7.md](docs/01-jornada-e-visao/jornada-u1-u7.md) |
+| **Processo BPMN 2.0** | Diagrama documentado e XML BPMN importável | [processo-negocio-bpmn.md](docs/02-processo-e-requisitos/processo-negocio-bpmn.md) · [fraud-detector-processo.bpmn](docs/02-processo-e-requisitos/fraud-detector-processo.bpmn) |
+| **Modelo de Desenvolvimento** | Justificativa Iterativo-Incremental + Ágil | [modelo-desenvolvimento.md](docs/02-processo-e-requisitos/modelo-desenvolvimento.md) |
+| **Requisitos, MoSCoW e Rastreabilidade** | Histórias BDD e matriz bidirecional | [mapa-requisitos-e-backlog-moscow.md](docs/02-processo-e-requisitos/mapa-requisitos-e-backlog-moscow.md) · [matriz-rastreabilidade.md](docs/02-processo-e-requisitos/matriz-rastreabilidade.md) |
+| **Arquitetura, Dados, UML e ADRs** | Camadas, DER, UML (`.puml` + `.md`) e ADRs 001–005 | [arquitetura-e-prototipo.md](docs/03-arquitetura-projeto/arquitetura-e-prototipo.md) · [modelo-dados.md](docs/03-arquitetura-projeto/modelo-dados.md) · [diagramas-uml.md](docs/03-arquitetura-projeto/diagramas-uml.md) |
+| **Qualidade, Testes e Defeitos** | Plano de testes, CI e registro de issues `#BUG-01..06` | [plano-e-relatorio-testes.md](docs/05-qualidade-testes/plano-e-relatorio-testes.md) · [registro-defeitos-issues.md](docs/05-qualidade-testes/registro-defeitos-issues.md) |
+| **Gerenciamento (A01–A12) e XLSX** | Plano A01–A12, CPM, Riscos, EVM, Kanban e Excel | [plano-simplificado-a01-a12.md](docs/06-gerenciamento/plano-simplificado-a01-a12.md) · [quadro-kanban.md](docs/06-gerenciamento/quadro-kanban.md) · [Kit_Artefatos_Fraud_Detector.xlsx](docs/06-gerenciamento/Kit_Artefatos_Fraud_Detector.xlsx) |
+| **Sustentação e Encerramento** | Release `v1.0.0`, Handover, Aceite e Lições | [CHANGELOG.md](CHANGELOG.md) · [release-notes-v1.0.0.md](docs/07-sustentacao-encerramento/release-notes-v1.0.0.md) · [roteiro-retomada-handover.md](docs/07-sustentacao-encerramento/roteiro-retomada-handover.md) · [termo-aceite-licoes-aprendidas.md](docs/07-sustentacao-encerramento/termo-aceite-licoes-aprendidas.md) |
+| **Fichas 1–10 e Defesa Final** | Caderno de Dinâmicas + Guia de Arguição | [fichas-01-a-10.md](docs/08-fichas-caderno-dinamicas/fichas-01-a-10.md) · [roteiro-apresentacao-e-defesa.md](docs/08-fichas-caderno-dinamicas/roteiro-apresentacao-e-defesa.md) |

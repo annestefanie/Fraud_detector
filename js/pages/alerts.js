@@ -4,6 +4,8 @@ import { createFilter } from "../components/filters.js";
 import { createInfoCard, connectInfoCard } from "../components/infoCard.js";
 import { createAlertResult } from "../components/searchResult.js";
 import { pagination } from "../components/pagination.js";
+import { getAlerts } from "../services/storage.js";
+import { calculateAlertStats, filterAlerts } from "../services/fraudEngine.js";
 import { getAlerts, getAccounts, getTransactions } from "../data/store.js";
 
 const cardsContainer = document.querySelector('#cards-container')
@@ -12,18 +14,16 @@ const filtersContainer = document.querySelector('#filters-container')
 const infoCardsContainer = document.querySelector('#infocards-container')
 const alertsContainer = document.querySelector('.alerts-container')
 const toggleFiltersButton = document.querySelector('#toggle-filters-btn')
+const searchResultsSection = document.querySelector('#search-results')
 
-cardsContainer.append(createStatsCard("bi bi-exclamation-triangle", "Total Alerts", "100"))
-cardsContainer.append(createStatsCard("bi bi-bell", "New", "44"))
-cardsContainer.append(createStatsCard("bi bi-check-circle", "Resolved", "809"))
-cardsContainer.append(createStatsCard("bi bi-x-circle", "Dismissed", "349"))
+const searchBar = createSearchBar("ALERTS", "36vw")
+searchBarContainer.append(searchBar)
 
-searchBarContainer.append(createSearchBar("ALERTS", "36vw"))
-
-filtersContainer.append(createFilter("Status"))
-filtersContainer.append(createFilter("Risk"))
-filtersContainer.append(createFilter("Rule"))
-filtersContainer.append(createFilter("Period"))
+const statusFilter = createFilter("Status")
+const riskFilter = createFilter("Risk")
+const ruleFilter = createFilter("Rule")
+const periodFilter = createFilter("Period")
+filtersContainer.append(statusFilter, riskFilter, ruleFilter, periodFilter)
 
 toggleFiltersButton.addEventListener('click', () => {
     const isOpen = filtersContainer.classList.toggle('mobile-filters-open')
@@ -35,33 +35,53 @@ const infoCard = createInfoCard("Alert")
 infoCardsContainer.append(infoCard)
 connectInfoCard(infoCard, alertsContainer)
 
-alertsContainer.append(
-    createAlertResult({
-        title: 'Unusual spending pattern',
-        risk: 'Medium',
-        account: 'Credit Card',
-        date: 'Today',
-        details: {
-            rule: 'Spending pattern deviation',
-            status: 'New',
-            detectedAt: 'Today, 09:45 AM',
-            relatedTransactions: 4
-        }
-    }),
-    createAlertResult({
-        title: 'Duplicate transaction detected',
-        risk: 'High',
-        account: 'Nubank',
-        date: 'Yesterday',
-        details: {
-            rule: 'Duplicate transaction',
-            status: 'Under review',
-            detectedAt: 'Yesterday, 04:20 PM',
-            relatedTransactions: 2
-        }
-    })
-)
+const filterState = { query: "", status: "", risk: "", rule: "", period: "" }
 
+function renderAlertsView() {
+    const allAlerts = getAlerts()
+    const stats = calculateAlertStats(allAlerts)
+    const filtered = filterAlerts(allAlerts, filterState)
+
+    cardsContainer.replaceChildren(
+        createStatsCard("bi bi-exclamation-triangle", "Total Alerts", String(stats.total)),
+        createStatsCard("bi bi-bell", "New", String(stats.newCount)),
+        createStatsCard("bi bi-check-circle", "Resolved", String(stats.resolved)),
+        createStatsCard("bi bi-x-circle", "Dismissed", String(stats.dismissed))
+    )
+
+    if (filtered.length === 0) {
+        alertsContainer.innerHTML = `<p class="empty-results">No alerts match the selected filters.</p>`
+    } else {
+        alertsContainer.replaceChildren(
+            ...filtered.map((alert) => createAlertResult(alert))
+        )
+    }
+
+    searchResultsSection.querySelector('.pagination')?.remove()
+    const nav = pagination(alertsContainer)
+    if (nav) searchResultsSection.append(nav)
+}
+
+const searchInput = searchBar.querySelector('input[type="search"]')
+searchBar.addEventListener('submit', (event) => {
+    event.preventDefault()
+    filterState.query = searchInput?.value || ""
+    renderAlertsView()
+})
+searchInput?.addEventListener('input', () => {
+    filterState.query = searchInput.value
+    renderAlertsView()
+})
+
+;[statusFilter, riskFilter, ruleFilter, periodFilter].forEach((select) => {
+    select.addEventListener('change', () => {
+        filterState[select.dataset.filterType] = select.value
+        renderAlertsView()
+    })
+})
+
+renderAlertsView()
+window.addEventListener('fraud-detector:data-updated', renderAlertsView)
 document.querySelector('#search-results').append(
     pagination(alertsContainer)
 )

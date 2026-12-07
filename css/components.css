@@ -1020,3 +1020,43 @@ body.info-card-open .statsCard{ flex-shrink: calc(1rem); }
         
     }
 }
+
+.risk-low,
+.info-alert-summary.risk-low{
+    background: color-mix(in srgb, var(--color-lavender) 75%, transparent);
+    color: var(--color-night);
+}
+
+.info-alert-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.info-action-btn{
+    flex: 1 1 auto;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-lavender);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-surface);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.info-action-btn:hover,
+.info-action-btn:focus-visible{
+    background: var(--color-lavender);
+    color: var(--color-night);
+}
+
+.empty-results{
+    padding: 1.5rem;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--color-lilac);
+}

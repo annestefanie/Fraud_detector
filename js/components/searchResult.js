@@ -36,7 +36,7 @@ export function createTransactionResult({ description, amount, date, account, ca
     `, { type: 'transaction', description, amount, date, account, category, transactionType: type, ...details })
 }
 
-export function createAlertResult({ title, risk, account, date, details = {} }) {
+export function createAlertResult({ id, title, risk, account, date, details = {} }) {
     const riskClass = `risk-${risk.toLowerCase()}`
 
     return createResultButton('alert-result', `
@@ -47,5 +47,5 @@ export function createAlertResult({ title, risk, account, date, details = {} }) 
         </span>
         <span class="risk-badge ${riskClass}">${risk}</span>
         <i class="bi bi-chevron-right result-arrow"></i>
-    `, { type: 'alert', title, risk, account, date, ...details })
+    `, { type: 'alert', id, title, risk, account, date, ...details })
 }
