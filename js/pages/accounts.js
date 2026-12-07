@@ -3,6 +3,7 @@ import { createInfoCard, connectInfoCard } from "../components/infoCard.js";
 import { createAddAccount } from "../components/addAccount.js";
 import { createAccountResult } from "../components/searchResult.js";
 import { pagination } from "../components/pagination.js";
+import { getAccounts, getTransactions, saveAccount, formatCurrency } from "../data/store.js";
 
 const cardsContainer = document.querySelector('#cards-container')
 const searchBarContainer = document.querySelector('#searchbar-container')
@@ -72,4 +73,22 @@ addAccountContainer.addEventListener('click', (event) => {
 
 addAccountContainer.addEventListener('submit', (event) => {
     event.preventDefault()
+    const form = event.target
+    if (!form.checkValidity()) { form.reportValidity(); return }
+    saveAccount({ holder: form.querySelector('#inputAccountHolder').value.trim(), bank: form.querySelector('#inputBank').value.trim(), accountType: form.querySelector('#selectAccountType').selectedOptions[0].textContent, agency: form.querySelector('#inputAgency').value.trim(), balance: Number(form.querySelector('#inputInitialBalance').value) })
+    form.reset()
+    addAccountContainer.classList.remove('active')
+    addAccountContainer.setAttribute('aria-hidden', 'true')
+    renderAccounts()
 })
+
+function renderAccounts() {
+    const accounts = getAccounts(), transactions = getTransactions()
+    const totalBalance = accounts.reduce((sum, account) => sum + Number(account.balance || 0), 0)
+    cardsContainer.replaceChildren(createStatsCard("bi-wallet2", "Accounts Monitored", accounts.length), createStatsCard("bi-bell", "Active Alerts", 0), createStatsCard("bi-graph-up-arrow", "Total Balance", formatCurrency(totalBalance)))
+    accountsContainer.replaceChildren(...accounts.map(account => createAccountResult({ bank: account.bank, accountNumber: `•••• ${account.id.slice(-4)}`, holder: account.holder, balance: formatCurrency(account.balance), details: { accountType: account.accountType, agency: account.agency, lastSync: 'Now', transactions: transactions.filter(item => item.accountId === account.id).length, alerts: 0 } })))
+    document.querySelector('#accounts-pagination')?.remove()
+    const nav = pagination(accountsContainer); nav.id = 'accounts-pagination'; document.querySelector('#search-results').append(nav)
+}
+renderAccounts()
+window.addEventListener('finance-data-changed', renderAccounts)
