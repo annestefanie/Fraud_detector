@@ -3,6 +3,7 @@ import { createLoginCard } from "./pages/login.js";
 import { createAddTransaction } from "./components/addTransaction.js";
 import { applyAccessibilityPreferences } from "./components/accessibility.js";
 import { addTransaction, getAccounts } from "./services/storage.js";
+import { getSession } from "./data/store.js";
 
 const headerContainer = document.querySelector("#header-container");
 
@@ -60,13 +61,32 @@ const loginButton = document.querySelector("#login-btn");
 const loginContainer = document.querySelector("#login-container");
 let lastFocusedElement = null;
 
+const footer = document.querySelector('footer')
+if (footer) footer.innerHTML = `<div><strong>Fraud Detector</strong><span>Secure and organized financial management.</span></div><small>© ${new Date().getFullYear()} Fraud Detector. All rights reserved.</small>`
+
+function updateLoginButton() {
+    const session = getSession()
+    if (loginButton) loginButton.textContent = session?.name ? `Hi, ${session.name}` : 'Login'
+}
+updateLoginButton()
+window.addEventListener('user-session-changed', updateLoginButton)
+
 const addTransactionContainer = document.querySelector("#add-transaction-container")
 const analyseTransactionBtn = document.querySelector("#analyse-transaction-btn")
 const addTransactionBtn = document.querySelector("#add-transaction-btn")
 
-loginButton.addEventListener("mousedown", (event) => event.preventDefault());
+const contactForm = document.querySelector("#contact-form");
+const contactFormStatus = document.querySelector("#contact-form-status");
 
-loginButton.addEventListener("click", () => {
+contactForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    contactFormStatus.textContent = "Message sent successfully! We will get back to you soon.";
+    contactForm.reset();
+});
+
+loginButton?.addEventListener("mousedown", (event) => event.preventDefault());
+
+loginButton?.addEventListener("click", () => {
     lastFocusedElement = document.activeElement;
     const isOpen = loginContainer.classList.toggle("active");
     loginContainer.setAttribute("aria-hidden", String(!isOpen));
@@ -165,6 +185,7 @@ function openAddTransaction() {
     populateAccountOptions();
     addTransactionContainer.classList.add("active");
     addTransactionContainer.setAttribute("aria-hidden", "false");
+    window.dispatchEvent(new CustomEvent("open-transaction-form"));
 }
 
 if (analyseTransactionBtn && addTransactionContainer) {
@@ -179,6 +200,19 @@ if (addTransactionContainer) {
     addTransactionContainer.addEventListener("click", (event) => {
         if (!event.target.closest("#add-transaction") || event.target.closest("#cancel-btn")) {
             closeAddTransaction();
+            addTransactionContainer.classList.remove("active");
+            addTransactionContainer.setAttribute("aria-hidden", "true");
         }
     });
+    addTransactionContainer.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.target;
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        document.dispatchEvent(new CustomEvent("submit-transaction-form", { detail: { form } }));
+    });
 }
+
+document.addEventListener("submit-transaction-form", (event) => {
+        window.dispatchEvent(new CustomEvent("submit-transaction", { detail: { form: event.detail.form } }));
+});
+

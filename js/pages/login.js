@@ -1,4 +1,6 @@
 
+import { getUser, saveUser, setSession } from "../data/store.js"
+
 export function createLoginCard(type){
     let opposite;
 
@@ -67,9 +69,33 @@ export function createLoginCard(type){
         container?.setAttribute('aria-hidden', 'true')
     })
 
-    switchLogin.addEventListener('click', () => {
+    switchLogin.addEventListener('click', (event) => {
+        event.preventDefault()
         const newCard = createLoginCard(opposite)
         loginCard.replaceWith(newCard)
+    })
+
+    loginCard.querySelector('form').addEventListener('submit', (event) => {
+        event.preventDefault()
+        const form = event.target
+        if (!form.checkValidity()) { form.reportValidity(); return }
+        const email = form.querySelector('#login-email').value.trim().toLowerCase()
+        const password = form.querySelector('#login-password').value
+        if (type === 'Sign Up') {
+            const name = form.querySelector('#login-name').value.trim()
+            saveUser({ name, email, password })
+            setSession({ name, email })
+        } else {
+            const user = getUser()
+            if (!user || user.email !== email || user.password !== password) {
+                const message = loginCard.querySelector('.login-error') || document.createElement('p')
+                message.className = 'login-error'; message.textContent = 'Invalid email or password.'; form.append(message); return
+            }
+            setSession({ name: user.name, email: user.email })
+        }
+        loginCard.closest('#login-container')?.classList.remove('active')
+        loginCard.closest('#login-container')?.setAttribute('aria-hidden', 'true')
+        window.dispatchEvent(new CustomEvent('user-session-changed'))
     })
 
     return loginCard

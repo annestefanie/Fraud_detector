@@ -129,6 +129,8 @@
     
     text-align: center;
     font-family: 'DM Sans', sans-serif;
+    min-width: 0;
+    overflow: hidden;
 }
 #card-label{
     display: flex;
@@ -140,6 +142,11 @@
 }
 #cards-container h4{
     font-size: 2.4rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: 'Google Sans Code', monospace;
 }
 
 /* SEARCH BAR, CONTAINER AND FILTERS */
@@ -861,6 +868,8 @@ body.info-card-open .statsCard{ flex-shrink: calc(1rem); }
 }
 .transaction-amount{
     flex: 0 0 auto;
+    max-width: 42%;
+    overflow-wrap: anywhere;
     font-family: 'Google Sans Code', monospace;
     font-size: 0.82rem;
 }
@@ -872,6 +881,7 @@ body.info-card-open .statsCard{ flex-shrink: calc(1rem); }
 }
 .risk-medium{ background: var(--color-gold); color: var(--color-plum); }
 .risk-high{ background: var(--color-lilac); color: var(--color-violet); }
+.risk-critical{ background: var(--color-violet); color: var(--color-surface); }
 .result-arrow{
     flex: 0 0 auto;
     color: var(--color-lavender);

@@ -15,8 +15,8 @@ export function createAddTransaction(){
 
         <form>
 
-            <label for="selectAccountType">Account</label>
-            <select id="selectAccountType" required>
+            <label for="transactionAccount">Account</label>
+            <select id="transactionAccount" required>
                 <option value="" selected disabled>Select an account</option>
             </select>
 

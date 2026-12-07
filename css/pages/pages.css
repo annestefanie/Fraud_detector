@@ -48,12 +48,97 @@ html.high-contrast body { color: #ffffff; }
 html.large-text { font-size: 110%; }
 html.extra-large-text { font-size: 125%; }
 html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-html.light-theme .accessibility-panel { color: var(--color-night); background: var(--color-surface); border-color: var(--color-plum); }
+html.light-theme .accessibility-panel { color: var(--color-surface); background: var(--color-plum); border-color: var(--color-plum); }
 html.light-theme .accessibility-option, html.light-theme .accessibility-toggle { background: var(--color-page-background); border-color: var(--color-plum); }
-html.light-theme .accessibility-panel-heading p:last-child, html.light-theme .accessibility-option p, html.light-theme .accessibility-toggle small, html.light-theme .accessibility-status { color: var(--color-plum); }
+html.light-theme .accessibility-panel-heading p:last-child { color: var(--color-lilac); }
+html.light-theme .accessibility-option p, html.light-theme .accessibility-toggle small, html.light-theme .accessibility-status { color: var(--color-plum); }
 html.light-theme .accessibility-choice, html.light-theme .reset-accessibility { color: var(--color-night); }
 @media (max-width: 560px) { .accessibility-panel-heading, .accessibility-reading-option { align-items: stretch; flex-direction: column; } .accessibility-action { justify-content: center; } }
 /* ACCESSIBILITY PAGE - END */
+html.light-theme.high-contrast body.accessibility-page {
+    background: #ffffff;
+    color: var(--color-night);
+}
+html.light-theme.high-contrast .accessibility-page #page-header,
+html.light-theme.high-contrast .accessibility-page #page-header p {
+    color: var(--color-night);
+}
+html.light-theme.high-contrast .accessibility-page .accessibility-panel {
+    background: #ffffff;
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+    box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--color-plum) 18%, transparent);
+}
+html.light-theme.high-contrast .accessibility-page .accessibility-panel-heading p:last-child,
+html.light-theme.high-contrast .accessibility-page .accessibility-option p,
+html.light-theme.high-contrast .accessibility-page .accessibility-toggle small,
+html.light-theme.high-contrast .accessibility-page .accessibility-status {
+    color: var(--color-plum);
+}
+html.light-theme.high-contrast .accessibility-page .accessibility-option,
+html.light-theme.high-contrast .accessibility-page .accessibility-toggle {
+    background: var(--color-page-background);
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+}
+html.light-theme.high-contrast .text-size-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+}
+html.light-theme.high-contrast .text-size-controls .accessibility-choice {
+    min-width: 0;
+    width: 100%;
+    white-space: normal;
+}
+html.light-theme.high-contrast .accessibility-page .accessibility-choice,
+html.light-theme.high-contrast .accessibility-page .reset-accessibility {
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+html.light-theme.high-contrast .accessibility-page .accessibility-choice[aria-pressed="true"],
+html.light-theme.high-contrast .accessibility-page .accessibility-action {
+    background: var(--color-lavender);
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+html.light-theme:not(.high-contrast) body.accessibility-page {
+    background: linear-gradient(180deg, #eadfff 0%, #f4eaff 55%, #e3d3fa 100%);
+    color: var(--color-night);
+}
+html.light-theme:not(.high-contrast) .accessibility-page #page-header,
+html.light-theme:not(.high-contrast) .accessibility-page #page-header p {
+    color: var(--color-night);
+}
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-panel {
+    background: linear-gradient(145deg, #ffffff 0%, #f1e8ff 100%);
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+    box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--color-plum) 18%, transparent);
+}
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-panel-heading p:last-child,
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-option p,
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-toggle small,
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-status {
+    color: var(--color-plum);
+}
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-option,
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-toggle {
+    background: #eadfff;
+    color: var(--color-night);
+    border: 1px solid var(--color-plum);
+}
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-choice,
+html.light-theme:not(.high-contrast) .accessibility-page .reset-accessibility {
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-choice[aria-pressed="true"],
+html.light-theme:not(.high-contrast) .accessibility-page .accessibility-action {
+    background: var(--color-lavender);
+    color: var(--color-night);
+    border-color: var(--color-plum);
+}
 html.light-theme #page-header {
     color: var(--color-night);
 }
@@ -63,7 +148,7 @@ html.light-theme #search-results h3 {
 }
 html.light-theme #search-results {
     color: var(--color-night);
-    background-color: var(--color-surface);
+    background-color: transparent;
     border: 1px solid var(--color-plum);
     box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--color-night) 12%, transparent);
 }
