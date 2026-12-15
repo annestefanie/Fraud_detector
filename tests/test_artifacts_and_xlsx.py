@@ -49,7 +49,7 @@ class TestArtifactsAndXlsx(unittest.TestCase):
     def test_required_project_deliverables_exist(self):
         required_files = [
             "README.md",
-            "CHANGELOG.md",
+            "docs/07-sustentacao-encerramento/CHANGELOG.md",
             ".github/workflows/ci.yml",
             ".github/ISSUE_TEMPLATE/bug_report.md",
             "docs/01-jornada-e-visao/jornada-u1-u7.md",

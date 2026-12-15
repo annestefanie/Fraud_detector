@@ -32,14 +32,47 @@ O projeto foi desenvolvido como protótipo acadêmico, sem integração com inst
 
 ---
 
-## 3. Como Executar Localmente (Ambiente Reproduzível)
+## 3. Estrutura do Repositório
+
+```text
+Fraud_detector/
+├── .github/                  # CI e templates de issues
+├── css/                      # Estilos globais, componentes e páginas
+├── docs/                     # Documentação acadêmica e técnica
+│   ├── 01-jornada-e-visao/
+│   ├── 02-processo-e-requisitos/
+│   ├── 03-arquitetura-projeto/
+│   ├── 05-qualidade-testes/
+│   ├── 06-gerenciamento/
+│   ├── 07-sustentacao-encerramento/
+│   └── 08-fichas-caderno-dinamicas/
+├── java/                     # Implementação Java complementar
+├── js/                       # Aplicação web modular
+│   ├── application/
+│   ├── components/
+│   ├── data/
+│   ├── domain/
+│   ├── infrastructure/
+│   ├── pages/
+│   └── services/
+├── pages/                    # Páginas HTML do aplicativo
+├── tests/                    # Testes automatizados
+├── tools/                    # Geradores e utilitários
+├── index.html                # Página inicial
+├── package.json              # Metadados e scripts do projeto
+└── README.md                 # Guia principal do projeto
+```
+
+---
+
+## 4. Como Executar Localmente (Ambiente Reproduzível)
 
 ### Pré-requisitos
 - Navegador moderno + **VS Code (Live Server)** **ou** **Python 3** (nativo no macOS/Linux).
 
 ### Passo a passo
 ```bash
-git clone https://github.com/beatrizamc/Fraud_detector.git
+git clone https://github.com/annestefanie/Fraud_detector.git
 cd Fraud_detector
 
 # Opção 1: Servidor HTTP com Python 3 (sem instalar dependências)
@@ -50,7 +83,7 @@ python3 -m http.server 8000
 
 ---
 
-## 4. Como Rodar os Testes Automatizados e Gerar o Kit XLSX
+## 5. Como Rodar os Testes Automatizados e Gerar o Kit XLSX
 
 ```bash
 # Suíte estrutural, acessibilidade, contratos, BPMN e XLSX (zero dependências externas)
@@ -68,7 +101,7 @@ python3 tools/generate_kit_xlsx.py
 
 ---
 
-## 5. Documentação Completa do Projeto Integrador (`docs/`)
+## 6. Documentação Completa do Projeto Integrador (`docs/`)
 
 | Critério / Entrega | Artefato Principal | Caminho |
 | :--- | :--- | :--- |
@@ -79,5 +112,5 @@ python3 tools/generate_kit_xlsx.py
 | **Arquitetura, Dados, UML e ADRs** | Camadas, DER, UML (`.puml` + `.md`) e ADRs 001–005 | [arquitetura-e-prototipo.md](docs/03-arquitetura-projeto/arquitetura-e-prototipo.md) · [modelo-dados.md](docs/03-arquitetura-projeto/modelo-dados.md) · [diagramas-uml.md](docs/03-arquitetura-projeto/diagramas-uml.md) |
 | **Qualidade, Testes e Defeitos** | Plano de testes, CI e registro de issues `#BUG-01..06` | [plano-e-relatorio-testes.md](docs/05-qualidade-testes/plano-e-relatorio-testes.md) · [registro-defeitos-issues.md](docs/05-qualidade-testes/registro-defeitos-issues.md) |
 | **Gerenciamento (A01–A12) e XLSX** | Plano A01–A12, CPM, Riscos, EVM, Kanban e Excel | [plano-simplificado-a01-a12.md](docs/06-gerenciamento/plano-simplificado-a01-a12.md) · [quadro-kanban.md](docs/06-gerenciamento/quadro-kanban.md) · [Kit_Artefatos_Fraud_Detector.xlsx](docs/06-gerenciamento/Kit_Artefatos_Fraud_Detector.xlsx) |
-| **Sustentação e Encerramento** | Release `v1.0.0`, Handover, Aceite e Lições | [CHANGELOG.md](CHANGELOG.md) · [release-notes-v1.0.0.md](docs/07-sustentacao-encerramento/release-notes-v1.0.0.md) · [roteiro-retomada-handover.md](docs/07-sustentacao-encerramento/roteiro-retomada-handover.md) · [termo-aceite-licoes-aprendidas.md](docs/07-sustentacao-encerramento/termo-aceite-licoes-aprendidas.md) |
+| **Sustentação e Encerramento** | Release `v1.0.0`, Handover, Aceite e Lições | [CHANGELOG.md](docs/07-sustentacao-encerramento/CHANGELOG.md) · [release-notes-v1.0.0.md](docs/07-sustentacao-encerramento/release-notes-v1.0.0.md) · [roteiro-retomada-handover.md](docs/07-sustentacao-encerramento/roteiro-retomada-handover.md) · [termo-aceite-licoes-aprendidas.md](docs/07-sustentacao-encerramento/termo-aceite-licoes-aprendidas.md) |
 | **Fichas 1–10 e Defesa Final** | Caderno de Dinâmicas + Guia de Arguição | [fichas-01-a-10.md](docs/08-fichas-caderno-dinamicas/fichas-01-a-10.md) · [roteiro-apresentacao-e-defesa.md](docs/08-fichas-caderno-dinamicas/roteiro-apresentacao-e-defesa.md) |

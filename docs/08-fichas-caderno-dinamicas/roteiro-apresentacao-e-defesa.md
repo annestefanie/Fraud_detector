@@ -12,7 +12,7 @@
 | **2. Processo, Requisitos e Projeto** | 4 min | BPMN 2.0 (3 raias), Modelo Iterativo-Incremental, MoSCoW, Arquitetura, DER, UML e ADRs. | `fraud-detector-processo.bpmn`, `diagramas-uml.md`, ADRs |
 | **3. Demonstração ao Vivo do MVP** | 5 min | Criar conta em `accounts.html` -> lançar transação de alto valor ou duplicada -> mostrar alerta gerado em `alerts.html` -> filtrar e resolver alerta no `InfoCard` -> mostrar `accessibility.html` e Dark/Light mode. | Navegador rodando `http://localhost:8000` |
 | **4. Qualidade, Testes e Gestão** | 4 min | Rodar `unittest` / mostrar CI `.github/workflows/ci.yml`, issues `#BUG-01..06`, Plano A01–A12, CPM, Riscos, Burndown/EVM (`IDP=1.00`, `IDC=1.02`) e `Kit_Artefatos_Fraud_Detector.xlsx`. | Terminal + GitHub Actions + Excel |
-| **5. Sustentação e Encerramento** | 2 min | Release `v1.0.0`, `CHANGELOG.md`, roteiro de handover e lições aprendidas. | `docs/07-sustentacao-encerramento/` |
+| **5. Sustentação e Encerramento** | 2 min | Release `v1.0.0`, `docs/07-sustentacao-encerramento/CHANGELOG.md`, roteiro de handover e lições aprendidas. | `docs/07-sustentacao-encerramento/` |
 
 ---
 

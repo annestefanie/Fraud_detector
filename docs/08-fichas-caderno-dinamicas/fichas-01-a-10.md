@@ -17,7 +17,7 @@
 | **U4 · Projeto do Sistema** | 09–18/11/2026 | Arquitetura modular, DER, UML (Casos de Uso, Classes, Sequência, Estados) e ADRs. | `docs/03-arquitetura-projeto/` | Especifica módulos codificados em U5 |
 | **U5 · Implementação e Git** | 23/11–05/12/2026 | Construção das 5 páginas, temas, acessibilidade, `fraudEngine.js` e `storage.js`. | `index.html`, `pages/`, `js/`, `css/` (`git log`) | Código implementado segue para QA em U6 |
 | **U6 · Qualidade e Testes** | 04–06/12/2026 | Suíte `pytest` + `node --test`, CI no GitHub Actions e registro `#BUG-01`..`#BUG-06`. | `tests/`, `.github/workflows/ci.yml`, `docs/05-*` | Sistema validado segue para release em U7 |
-| **U7 · Sustentação e Entrega** | 06/12/2026 | Release `v1.0.0`, `CHANGELOG.md`, Handover, Aceite, Lições e Fichas 1–10. | `docs/07-*`, `docs/08-*`, `Kit_Artefatos_Fraud_Detector.xlsx` | Submissão e Defesa Final |
+| **U7 · Sustentação e Entrega** | 06/12/2026 | Release `v1.0.0`, `docs/07-sustentacao-encerramento/CHANGELOG.md`, Handover, Aceite, Lições e Fichas 1–10. | `docs/07-*`, `docs/08-*`, `Kit_Artefatos_Fraud_Detector.xlsx` | Submissão e Defesa Final |
 
 ---
 
@@ -47,7 +47,7 @@
 - **ADR-003:** Motor heurístico puro `fraudEngine.js` sem acoplamento ao DOM.
 - **ADR-004:** Estratégia dual de testes (`pytest` + `node:test`) no GitHub Actions.
 - **ADR-005:** Acessibilidade nativa conforme W3C WCAG 2.1 AA + leitura por voz.
-- **Release Rastreável:** `v1.0.0` documentada em `CHANGELOG.md` e `release-notes-v1.0.0.md`.
+- **Release Rastreável:** `v1.0.0` documentada em `docs/07-sustentacao-encerramento/CHANGELOG.md` e `release-notes-v1.0.0.md`.
 
 ---
 

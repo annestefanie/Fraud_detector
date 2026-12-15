@@ -10,7 +10,7 @@
 | MVP Funcional e Reprodutível | Contas, transações, 4 regras de fraude, filtros e acessibilidade | `index.html`, `pages/*.html`, `js/services/*` | **Aceito** |
 | Qualidade, Testes CI e Issues | Suíte passando, cobertura medida e 6 issues tratadas | `tests/`, `.github/workflows/ci.yml`, `docs/05-*` | **Aceito** |
 | Gerenciamento A01–A12 e XLSX | Plano completo, CPM, Riscos, EVM, Kanban e XLSX | `docs/06-gerenciamento/` | **Aceito** |
-| Sustentação e Fichas 1–10 | Release, Handover, Aceite, Lições e Fichas 1–10 | `CHANGELOG.md`, `docs/07-*`, `docs/08-*` | **Aceito** |
+| Sustentação e Fichas 1–10 | Release, Handover, Aceite, Lições e Fichas 1–10 | `docs/07-sustentacao-encerramento/CHANGELOG.md`, `docs/07-*`, `docs/08-*` | **Aceito** |
 
 **Responsáveis pela entrega:** Anne Stefanie Fernandes da Cruz e Beatriz Amaral Carneiro  
 **Avaliador / Patrocinador:** Prof. Uender Amaral (CEUB — Engenharia de Software 2026/2)  
