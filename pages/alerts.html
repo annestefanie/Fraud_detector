@@ -13,21 +13,21 @@
     <section id="header-container"></section>
     <main>
         <section id="page-header">
-            <h1>Alerts</h1>
-            <p>Manage and track inconsistencies identified by the system</p>
+            <h1 data-i18n="alerts.title">Alerts</h1>
+            <p data-i18n="alerts.subtitle">Manage and track inconsistencies identified by the system</p>
         </section>
         <section id="cards-container"></section>
         <section id="toolbar-container">
             <search id="searchbar-container"></search>
             <button id="toggle-filters-btn" type="button" aria-expanded="false" aria-controls="filters-container">
-                <i class="bi bi-funnel"></i>
-                <span>Filters</span>
+                <i class="bi bi-funnel" aria-hidden="true"></i>
+                <span data-i18n="alerts.filtersBtn">Filters</span>
             </button>
             <section id="filters-container"></section>
         </section>
         <section id="infocards-container"></section>
         <section id="search-results">
-            <h3>Recent Alerts</h3>
+            <h2 class="search-results-title" data-i18n="alerts.listTitle">Recent Alerts</h2>
             <div class="alerts-container">
 
             </div>

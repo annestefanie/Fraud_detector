@@ -95,13 +95,27 @@ pytest --cov=tools --cov-report=term-missing tests/ -v
 # Testes unitários diretos do motor de fraude JS (Node.js 20+)
 node --test --experimental-test-coverage tests/fraudEngine.test.mjs
 
+# Testes de persistência e remoção
+node --test tests/storage.test.mjs
+
 # Regenerar planilha do Kit de Artefatos (XLSX)
 python3 tools/generate_kit_xlsx.py
 ```
 
 ---
 
-## 6. Documentação Completa do Projeto Integrador (`docs/`)
+## 6. Melhorias recentes de interface e experiência
+
+- Tema claro unificado com a paleta fornecida, contraste WCAG, estados de foco e variantes de alto contraste.
+- Scrollbars compartilhados, animações sutis de interação e respeito à preferência de redução de movimento.
+- Paginação com controles Anterior/Próxima, estado de página e comportamento consistente em desktop/mobile.
+- Filtros de alertas alinhados e sem fundo adicional no container.
+- Página representativa `pages/forgot-password.html`, com alternância EN/PT e indicação explícita de que nenhum e-mail será enviado.
+- Exclusão funcional de contas e transações, com confirmação, atualização de saldo e remoção de alertas vinculados.
+
+---
+
+## 7. Documentação Completa do Projeto Integrador (`docs/`)
 
 | Critério / Entrega | Artefato Principal | Caminho |
 | :--- | :--- | :--- |

@@ -15,21 +15,21 @@
       
     <main>
         <section id="hero">
-            <h1>Where your finance transactions are protected</h1>
-            <p>Secure your money by keeping track of your transactions on a easier way</p>
-            <button id="analyse-transaction-btn">
-                <i class="bi-graph-up"></i>
-                <span>Analyse my transactions</span>
+            <h1 data-i18n="home.hero.title">Where your finance transactions are protected</h1>
+            <p data-i18n="home.hero.subtitle">Secure your money by keeping track of your transactions on a easier way</p>
+            <button id="analyse-transaction-btn" type="button">
+                <i class="bi-graph-up" aria-hidden="true"></i>
+                <span data-i18n="home.hero.cta">Analyse my transactions</span>
             </button>
-            <a href="#how-to-use-container">Learn More ↓</a>
+            <a href="#how-to-use-container" data-i18n="home.hero.learnMore">Learn More ↓</a>
         </section>
 
         <section id="how-to-use-container">
             <div class="how-to-use-content">
                 <header class="how-to-use-heading">
-                    <p class="section-eyebrow">How to use</p>
-                    <h2>Take control of your transactions</h2>
-                    <p>Follow these simple steps to find inconsistencies and keep your financial records organized.</p>
+                    <p class="section-eyebrow" data-i18n="home.how.eyebrow">How to use</p>
+                    <h2 data-i18n="home.how.title">Take control of your transactions</h2>
+                    <p data-i18n="home.how.subtitle">Follow these simple steps to find inconsistencies and keep your financial records organized.</p>
                 </header>
 
                 <div class="how-to-use-steps">
@@ -40,8 +40,8 @@
                             <span class="illustration-line short"></span>
                         </div>
                         <div class="step-number">01</div>
-                        <h3>Sign in</h3>
-                        <p>Click <strong>Login</strong> to sign in or create an account and start using the system.</p>
+                        <h3 data-i18n="home.how.step1.title">Sign in</h3>
+                        <p><span data-i18n="home.how.step1.descPrefix">Click </span><strong data-i18n="home.how.step1.descStrong">Login</strong><span data-i18n="home.how.step1.descSuffix"> to sign in or create an account and start using the system.</span></p>
                     </article>
 
                     <article class="how-to-use-step">
@@ -50,8 +50,8 @@
                             <span class="illustration-plus">+</span>
                         </div>
                         <div class="step-number">02</div>
-                        <h3>Add bank accounts</h3>
-                        <p>Register your bank accounts so the system can organize balances and related transactions.</p>
+                        <h3 data-i18n="home.how.step2.title">Add bank accounts</h3>
+                        <p data-i18n="home.how.step2.desc">Register your bank accounts so the system can organize balances and related transactions.</p>
                     </article>
 
                     <article class="how-to-use-step">
@@ -61,8 +61,8 @@
                             <span class="illustration-dot dot-two"></span>
                         </div>
                         <div class="step-number">03</div>
-                        <h3>Add transactions</h3>
-                        <p>Enter transaction details such as amount, date, category and account.</p>
+                        <h3 data-i18n="home.how.step3.title">Add transactions</h3>
+                        <p data-i18n="home.how.step3.desc">Enter transaction details such as amount, date, category and account.</p>
                     </article>
 
                     <article class="how-to-use-step">
@@ -72,8 +72,8 @@
                             <span class="illustration-line short"></span>
                         </div>
                         <div class="step-number">04</div>
-                        <h3>View alerts</h3>
-                        <p>Review possible inconsistencies and keep your financial history reliable.</p>
+                        <h3 data-i18n="home.how.step4.title">View alerts</h3>
+                        <p data-i18n="home.how.step4.desc">Review possible inconsistencies and keep your financial history reliable.</p>
                     </article>
                 </div>
             </div>
@@ -82,26 +82,26 @@
         <section id="contact-us" aria-labelledby="contact-us-title">
             <div class="contact-content">
                 <header class="contact-heading">
-                    <p class="section-eyebrow">Contact us</p>
-                    <h2 id="contact-us-title">How can we help?</h2>
-                    <p>Send us your question or suggestion. Our team will get back to you soon.</p>
+                    <p class="section-eyebrow" data-i18n="home.contact.eyebrow">Contact us</p>
+                    <h2 id="contact-us-title" data-i18n="home.contact.title">How can we help?</h2>
+                    <p data-i18n="home.contact.subtitle">Send us your question or suggestion. Our team will get back to you soon.</p>
                 </header>
 
                 <form id="contact-form">
                     <div class="contact-form-fields">
-                        <label for="contact-name">Name</label>
+                        <label for="contact-name" data-i18n="home.contact.name">Name</label>
                         <input id="contact-name" name="name" type="text" autocomplete="name" required />
 
-                        <label for="contact-email">Email</label>
+                        <label for="contact-email" data-i18n="home.contact.email">Email</label>
                         <input id="contact-email" name="email" type="email" autocomplete="email" required />
 
-                        <label for="contact-message">Message</label>
+                        <label for="contact-message" data-i18n="home.contact.message">Message</label>
                         <textarea id="contact-message" name="message" rows="5" required></textarea>
                     </div>
 
                     <button type="submit">
                         <i class="bi bi-send" aria-hidden="true"></i>
-                        Send message
+                        <span data-i18n="home.contact.submit">Send message</span>
                     </button>
                     <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>
                 </form>

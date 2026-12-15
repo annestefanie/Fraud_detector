@@ -59,6 +59,7 @@ class TestPagesAndAccessibility(unittest.TestCase):
         ROOT / "pages" / "transactions.html",
         ROOT / "pages" / "alerts.html",
         ROOT / "pages" / "accessibility.html",
+        ROOT / "pages" / "forgot-password.html",
     ]
 
     def test_all_html_pages_exist_and_are_valid(self):
@@ -92,6 +93,12 @@ class TestPagesAndAccessibility(unittest.TestCase):
         self.assertIn('data-accessibility="reduce-motion"', acc_html)
         self.assertIn('id="read-page-btn"', acc_html)
         self.assertIn('aria-live="polite"', acc_html)
+
+    def test_forgot_password_page_has_language_toggle_and_representation_note(self):
+        forgot_html = (ROOT / "pages" / "forgot-password.html").read_text(encoding="utf-8")
+        self.assertIn('id="language-toggle"', forgot_html)
+        self.assertIn('id="forgot-password-form"', forgot_html)
+        self.assertIn('Representation only', forgot_html)
 
     def test_package_json_is_valid_and_complete(self):
         pkg_path = ROOT / "package.json"

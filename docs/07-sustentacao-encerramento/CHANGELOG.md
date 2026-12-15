@@ -2,6 +2,20 @@
 
 Todas as mudanças notáveis deste projeto estão documentadas neste arquivo seguindo o padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Adicionado
+- Página representativa de recuperação de senha com tradução EN/PT e feedback acessível.
+- Exclusão funcional de contas e transações com confirmação, atualização de saldo e remoção de alertas vinculados.
+- Testes Node para remoção segura de conta e transação.
+
+### Corrigido
+- Tema claro unificado com a paleta definida, contraste WCAG e estados de foco consistentes.
+- Filtros de alertas alinhados sem fundo adicional no container.
+- Paginação com Anterior/Próxima, estado de página e comportamento móvel consistente.
+- Scrollbars, modais, formulários e animações padronizados, respeitando redução de movimento.
+- Seleção de conta no modal de nova transação e retorno de foco após fechamento.
+
 ## [1.0.0] - 2026-12-06
 
 ### Adicionado

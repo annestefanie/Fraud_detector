@@ -91,7 +91,8 @@ export function evaluateTransactionFraud(transaction, existingTransactions = [])
             status: "New",
             detectedAt: baseTimestamp,
             relatedTransactions,
-            transactionId: transaction.details?.transactionId || transaction.id || "—"
+            transactionId: transaction.details?.transactionId || transaction.id || "—",
+            accountId: transaction.accountId || transaction.details?.accountId || null
         }
     });
 

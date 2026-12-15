@@ -71,6 +71,7 @@ const SEED_TRANSACTIONS = [
         date: "Today",
         rawDate: "2026-12-06",
         account: "Nubank",
+        accountId: "ACC-1001",
         category: "Entertainment",
         type: "debit",
         details: {
@@ -88,6 +89,7 @@ const SEED_TRANSACTIONS = [
         date: "Today",
         rawDate: "2026-12-06",
         account: "Banco do Brasil",
+        accountId: "ACC-1003",
         category: "Income",
         type: "credit",
         details: {
@@ -105,6 +107,7 @@ const SEED_TRANSACTIONS = [
         date: "Today",
         rawDate: "2026-12-06",
         account: "Nubank",
+        accountId: "ACC-1001",
         category: "Shopping",
         type: "debit",
         details: {
@@ -122,6 +125,7 @@ const SEED_TRANSACTIONS = [
         date: "Yesterday",
         rawDate: "2026-12-05",
         account: "Itaú",
+        accountId: "ACC-1002",
         category: "Food",
         type: "debit",
         details: {
@@ -139,6 +143,7 @@ const SEED_TRANSACTIONS = [
         date: "Yesterday",
         rawDate: "2026-12-05",
         account: "Itaú",
+        accountId: "ACC-1002",
         category: "Food",
         type: "debit",
         details: {
@@ -156,6 +161,7 @@ const SEED_TRANSACTIONS = [
         date: "2026-12-03",
         rawDate: "2026-12-03",
         account: "Nubank",
+        accountId: "ACC-1001",
         category: "Transportation",
         type: "debit",
         details: {
@@ -180,7 +186,8 @@ const SEED_ALERTS = [
             status: "New",
             detectedAt: "Today, 06:40 AM",
             relatedTransactions: 1,
-            transactionId: "TXN-2026-00039"
+            transactionId: "TXN-2026-00039",
+            accountId: "ACC-1001"
         }
     },
     {
@@ -195,7 +202,8 @@ const SEED_ALERTS = [
             status: "New",
             detectedAt: "Today, 09:45 AM",
             relatedTransactions: 4,
-            transactionId: "TXN-2026-00039"
+            transactionId: "TXN-2026-00039",
+            accountId: "ACC-1001"
         }
     },
     {
@@ -210,7 +218,8 @@ const SEED_ALERTS = [
             status: "Under review",
             detectedAt: "Yesterday, 04:20 PM",
             relatedTransactions: 2,
-            transactionId: "TXN-2026-00038"
+            transactionId: "TXN-2026-00038",
+            accountId: "ACC-1002"
         }
     },
     {
@@ -225,7 +234,8 @@ const SEED_ALERTS = [
             status: "Resolved",
             detectedAt: "2026-12-04, 11:10 AM",
             relatedTransactions: 3,
-            transactionId: "TXN-2026-00040"
+            transactionId: "TXN-2026-00040",
+            accountId: "ACC-1003"
         }
     },
     {
@@ -240,7 +250,8 @@ const SEED_ALERTS = [
             status: "Dismissed",
             detectedAt: "2026-12-02, 03:15 PM",
             relatedTransactions: 1,
-            transactionId: "TXN-2026-00037"
+            transactionId: "TXN-2026-00037",
+            accountId: "ACC-1002"
         }
     }
 ];
@@ -316,13 +327,17 @@ export function addAccount({ holder, bank, accountType, agency, initialBalance }
     return newAccount;
 }
 
-export function addTransaction({ account, type, amount, date, description, category, beneficiary, channel }) {
+export function addTransaction({ accountId, account, type, amount, date, description, category, beneficiary, channel }) {
     const accounts = getAccounts();
     const transactions = getTransactions();
     const alerts = getAlerts();
 
     const numericAmount = Math.max(0.01, Number(amount) || 0);
-    const txId = `TXN-2026-${String(transactions.length + 42).padStart(5, "0")}`;
+    const maxSequence = transactions.reduce((maximum, transaction) => {
+        const sequence = Number(String(transaction.id || "").match(/(\d+)$/)?.[1]) || 0;
+        return Math.max(maximum, sequence);
+    }, 0);
+    const txId = `TXN-${new Date().getFullYear()}-${String(maxSequence + 1).padStart(5, "0")}`;
     const nowTime = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
     const displayDate = date || "Today";
 
@@ -334,10 +349,12 @@ export function addTransaction({ account, type, amount, date, description, categ
         date: displayDate,
         rawDate: date || new Date().toISOString().slice(0, 10),
         account: String(account).trim(),
+        accountId: String(accountId || "").trim(),
         category: String(category || "Other").trim(),
         type,
         details: {
             transactionId: txId,
+            accountId: String(accountId || "").trim(),
             channel: String(channel || "Other").trim(),
             beneficiary: String(beneficiary || "—").trim(),
             status: "Completed",
@@ -351,9 +368,12 @@ export function addTransaction({ account, type, amount, date, description, categ
     }
 
     const updatedAccounts = accounts.map((acc) => {
-        if (acc.bank !== newTx.account) return acc;
+        if (acc.id !== newTx.accountId && acc.bank !== newTx.account) return acc;
         const delta = type === "credit" ? numericAmount : -numericAmount;
-        const nextBalance = Math.max(0, (Number(acc.numericBalance) || 0) + delta);
+        const balanceBefore = Number(acc.numericBalance) || 0;
+        const nextBalance = Math.max(0, balanceBefore + delta);
+        newTx.balanceBefore = balanceBefore;
+        newTx.balanceAfter = nextBalance;
         return {
             ...acc,
             numericBalance: nextBalance,
@@ -395,4 +415,79 @@ export function updateAlertStatus(alertId, nextStatus) {
     writeStore(STORAGE_KEYS.ALERTS, updated);
     notifyDataChanged();
     return updated;
+}
+
+export function removeTransaction(transactionId) {
+    const accounts = getAccounts();
+    const transactions = getTransactions();
+    const alerts = getAlerts();
+    const target = transactions.find((transaction) => transaction.id === transactionId);
+
+    if (!target) return null;
+
+    const relatedAlerts = alerts.filter((alert) => alert.details?.transactionId === transactionId);
+    const updatedTransactions = transactions.filter((transaction) => transaction.id !== transactionId);
+    const updatedAlerts = alerts.filter((alert) => alert.details?.transactionId !== transactionId);
+
+    const updatedAccounts = accounts.map((account) => {
+        const isTargetAccount = account.id === target.accountId || account.bank === target.account;
+        if (!isTargetAccount) return account;
+
+        const currentBalance = Number(account.numericBalance) || 0;
+        const balanceAfter = Number(target.balanceAfter);
+        const balanceBefore = Number(target.balanceBefore);
+        const reverseDelta = (target.type || target.transactionType) === "credit"
+            ? -Number(target.numericAmount || 0)
+            : Number(target.numericAmount || 0);
+        const nextBalance = Number.isFinite(balanceAfter) && Number.isFinite(balanceBefore) && Math.abs(currentBalance - balanceAfter) < 0.01
+            ? balanceBefore
+            : Math.max(0, currentBalance + reverseDelta);
+
+        return {
+            ...account,
+            numericBalance: nextBalance,
+            balance: formatBRL(nextBalance),
+            details: {
+                ...account.details,
+                transactions: Math.max(0, (Number(account.details?.transactions) || 0) - 1),
+                alerts: Math.max(0, (Number(account.details?.alerts) || 0) - relatedAlerts.length)
+            }
+        };
+    });
+
+    writeStore(STORAGE_KEYS.ACCOUNTS, updatedAccounts);
+    writeStore(STORAGE_KEYS.TRANSACTIONS, updatedTransactions);
+    writeStore(STORAGE_KEYS.ALERTS, updatedAlerts);
+    notifyDataChanged();
+    return target;
+}
+
+export function removeAccount(accountId) {
+    const accounts = getAccounts();
+    const transactions = getTransactions();
+    const alerts = getAlerts();
+    const target = accounts.find((account) => account.id === accountId);
+
+    if (!target) return null;
+
+    const belongsToAccount = (item) => item.accountId === accountId
+        || (!item.accountId && item.account === target.bank);
+    const removedTransactions = transactions.filter(belongsToAccount);
+    const removedTransactionIds = new Set(removedTransactions.map((transaction) => transaction.id));
+    const updatedAccounts = accounts.filter((account) => account.id !== accountId);
+    const updatedTransactions = transactions.filter((transaction) => !belongsToAccount(transaction));
+    const updatedAlerts = alerts.filter((alert) => {
+        const alertAccountId = alert.details?.accountId;
+        const alertAccount = alert.account;
+        const isRelatedTransaction = removedTransactionIds.has(alert.details?.transactionId);
+        const isRelatedAccount = alertAccountId === accountId
+            || (!alertAccountId && alertAccount === target.bank);
+        return !isRelatedTransaction && !isRelatedAccount;
+    });
+
+    writeStore(STORAGE_KEYS.ACCOUNTS, updatedAccounts);
+    writeStore(STORAGE_KEYS.TRANSACTIONS, updatedTransactions);
+    writeStore(STORAGE_KEYS.ALERTS, updatedAlerts);
+    notifyDataChanged();
+    return target;
 }

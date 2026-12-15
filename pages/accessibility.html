@@ -13,35 +13,35 @@
     <section id="header-container"></section>
     <main id="main-content">
         <section id="page-header">
-            <h1>Accessibility</h1>
-            <p>Customize your experience to make Fraud Detector easier to use.</p>
+            <h1 data-i18n="a11y.title">Accessibility</h1>
+            <p data-i18n="a11y.subtitle">Customize your experience to make Fraud Detector easier to use.</p>
         </section>
 
         <section class="accessibility-panel" aria-labelledby="accessibility-title">
             <div class="accessibility-panel-heading">
                 <div class="accessibility-icon" aria-hidden="true"><i class="bi bi-universal-access"></i></div>
                 <div>
-                    <p class="section-eyebrow">Inclusive by design</p>
-                    <h2 id="accessibility-title">Accessibility preferences</h2>
-                    <p>These settings are saved on this device and can be changed at any time.</p>
+                    <p class="section-eyebrow" data-i18n="a11y.eyebrow">Inclusive by design</p>
+                    <h2 id="accessibility-title" data-i18n="a11y.panelTitle">Accessibility preferences</h2>
+                    <p data-i18n="a11y.panelDesc">These settings are saved on this device and can be changed at any time.</p>
                 </div>
             </div>
 
             <div class="accessibility-options">
                 <fieldset class="accessibility-option">
-                    <legend>Text size</legend>
-                    <p>Adjust the text size across the application.</p>
-                    <div class="text-size-controls" role="group" aria-label="Text size">
-                        <button type="button" class="accessibility-choice" data-text-size="normal" aria-pressed="true">Normal</button>
-                        <button type="button" class="accessibility-choice" data-text-size="large" aria-pressed="false">Large</button>
-                        <button type="button" class="accessibility-choice" data-text-size="extra-large" aria-pressed="false">Extra large</button>
+                    <legend data-i18n="a11y.textSizeLegend">Text size</legend>
+                    <p data-i18n="a11y.textSizeDesc">Adjust the text size across the application.</p>
+                    <div class="text-size-controls" role="group" aria-label="Text size" data-i18n-aria="a11y.textSizeGroupAria">
+                        <button type="button" class="accessibility-choice" data-text-size="normal" aria-pressed="true" data-i18n="a11y.sizeNormal">Normal</button>
+                        <button type="button" class="accessibility-choice" data-text-size="large" aria-pressed="false" data-i18n="a11y.sizeLarge">Large</button>
+                        <button type="button" class="accessibility-choice" data-text-size="extra-large" aria-pressed="false" data-i18n="a11y.sizeExtraLarge">Extra large</button>
                     </div>
                 </fieldset>
 
                 <label class="accessibility-toggle">
                     <span class="accessibility-toggle-copy">
-                        <strong>High contrast</strong>
-                        <small>Increase contrast between text and backgrounds.</small>
+                        <strong data-i18n="a11y.highContrastTitle">High contrast</strong>
+                        <small data-i18n="a11y.highContrastDesc">Increase contrast between text and backgrounds.</small>
                     </span>
                     <input type="checkbox" data-accessibility="high-contrast">
                     <span class="toggle-control" aria-hidden="true"></span>
@@ -49,8 +49,8 @@
 
                 <label class="accessibility-toggle">
                     <span class="accessibility-toggle-copy">
-                        <strong>Reduce motion</strong>
-                        <small>Minimize animations and transitions throughout the app.</small>
+                        <strong data-i18n="a11y.reduceMotionTitle">Reduce motion</strong>
+                        <small data-i18n="a11y.reduceMotionDesc">Minimize animations and transitions throughout the app.</small>
                     </span>
                     <input type="checkbox" data-accessibility="reduce-motion">
                     <span class="toggle-control" aria-hidden="true"></span>
@@ -58,22 +58,22 @@
 
                 <div class="accessibility-option accessibility-reading-option">
                     <div>
-                        <strong>Read page content</strong>
-                        <p>Use your browser's built-in speech feature to read this page aloud.</p>
+                        <strong data-i18n="a11y.readTitle">Read page content</strong>
+                        <p data-i18n="a11y.readDesc">Use your browser's built-in speech feature to read this page aloud.</p>
                     </div>
                     <button id="read-page-btn" class="accessibility-action" type="button">
                         <i class="bi bi-volume-up" aria-hidden="true"></i>
-                        <span>Read page</span>
+                        <span data-i18n="a11y.readBtn">Read page</span>
                     </button>
                     <button id="stop-reading-btn" class="accessibility-action" type="button" hidden>
                         <i class="bi bi-stop-fill" aria-hidden="true"></i>
-                        <span>Stop reading</span>
+                        <span data-i18n="a11y.stopBtn">Stop reading</span>
                     </button>
                 </div>
             </div>
 
             <p id="accessibility-status" class="accessibility-status" role="status" aria-live="polite"></p>
-            <button id="reset-accessibility-btn" class="reset-accessibility" type="button">Reset preferences</button>
+            <button id="reset-accessibility-btn" class="reset-accessibility" type="button" data-i18n="a11y.resetBtn">Reset preferences</button>
         </section>
         <section id="login-container" class="toggle-element" aria-hidden="true"></section>
     </main>

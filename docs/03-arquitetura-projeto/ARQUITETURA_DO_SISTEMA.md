@@ -31,7 +31,7 @@ Reúne os dados simulados utilizados para representar transações, contas e ale
 
 ### 3.1. Transações
 
-Apresenta os registros de operações financeiras simuladas. Permite localizar e visualizar operações por meio dos recursos de pesquisa, filtragem, paginação e consulta de detalhes.
+Apresenta os registros de operações financeiras simuladas. Permite localizar e visualizar operações por meio dos recursos de pesquisa, filtragem, paginação e consulta de detalhes. O painel de detalhes permite confirmar a remoção de uma transação; ao excluir, o saldo é recalculado e os alertas relacionados são removidos.
 
 ### 3.2. Alertas
 
@@ -39,11 +39,13 @@ Apresenta ocorrências classificadas como potencialmente suspeitas pela lógica 
 
 ### 3.3. Contas
 
-Apresenta os dados das contas fictícias utilizadas na simulação e permite consultar suas informações.
+Apresenta os dados das contas fictícias utilizadas na simulação e permite consultar suas informações. O painel de detalhes permite confirmar a remoção em cascata da conta, das transações vinculadas e dos alertas associados.
 
 ### 3.4. Navegação e elementos compartilhados
 
 Reúne os elementos comuns às páginas, como cabeçalho, links de navegação, controle de tema e componentes de consulta de detalhes. Esses elementos mantêm a consistência de interação entre as áreas do sistema.
+
+Também inclui a página representativa de recuperação de senha (`pages/forgot-password.html`) com tradução EN/PT, estados de foco, feedback acessível e indicação clara de que o protótipo não envia e-mails.
 
 ## 4. Fluxo de processamento
 
@@ -93,5 +95,7 @@ A arquitetura implementada concentra-se no front-end. Portanto:
 - os dados utilizados são simulados;
 - não há persistência centralizada em banco de dados;
 - os mecanismos apresentados não substituem sistemas reais de prevenção e detecção de fraudes.
+
+No protótipo atual, cada transação mantém `accountId` para vincular conta, transação e alertas. Remoções são processadas no navegador por meio de `localStorage`, com confirmação na interface e atualização reativa da visualização.
 
 Esses limites definem o escopo arquitetural da versão atual do Fraud Detector.
